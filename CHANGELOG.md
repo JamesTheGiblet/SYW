@@ -1,0 +1,79 @@
+# Changelog
+
+Forward only (P9): entries are added, never edited or removed. A correction is a new entry that references what it corrects.
+
+## v0.1.0 (draft), 2026-11-29
+
+### Good
+- Spec published: [SHOW_YOUR_WORKING.md](SHOW_YOUR_WORKING.md) (sha256 `e71ed069…3516`).
+- Added the one-page card ([SYW-CARD.md](SYW-CARD.md)), the permit-to-work and use-record templates ([templates/](templates/)), and a first-pass compliance matrix ([COMPLIANCE_MATRIX.md](COMPLIANCE_MATRIX.md)).
+- Worked example started: a real C1 CV statement with real input and output hashes ([examples/c1-cv-statement/](examples/c1-cv-statement/)).
+
+### Bad
+- The worked example isn't sealed yet. The gate result, saboteur ref, verification and HAL seal still need the real tools.
+- Inspection report SYW-IR-0001 is laid out but no inspection has been done yet.
+- The consequence grading tool and the inspection report generator aren't built yet (§15).
+
+### Ugly
+- Single operator: every role is held by one identity, so separation = `none` on everything so far.
+- The compliance matrix was written from public summaries of ISO/IEC 42001 and the NIST AI RMF, not checked against the licensed ISO text.
+
+## v0.1.1 (draft), 2026-11-29
+
+Corrects v0.1.0. The entries above stay as written.
+
+### Good
+- Spec: C0 is now carved out of the "every output passes the gate" wording in §4, P1 and Stage 1. These had contradicted §7, where C0 only needs the operator to read the output.
+- Spec §6: an operator may never self-authorise C3 work. This now matches the two-person rule in §7.
+- Spec §14 now points to the compliance matrix.
+- Worked example: the source is now a frozen copy (`source-SHOW_YOUR_WORKING-v0.1.0.md`), so editing the spec no longer breaks the pinned hash.
+- Compliance matrix: the MANAGE 3 row now names its SYW evidence.
+
+### Bad
+- Worked example: two claims (authorship and the five-stage summary) came from outside the section the prompt allowed. The claim trace had marked them "sourced". That was a fault-4 scope breach, and the recommended decision is now **returned**.
+- Use record: the made-up `recorded_at` timestamp was replaced with `MUST-RUN`.
+
+### Ugly
+- The first AI use under SYW failed its own scope rule, and the hand-done check missed it at first. That's the case for running the real gate.
+
+## v0.1.2 (draft), 2026-11-29: tools
+
+### Good
+- Keystone gate 0.2.0: excerpts must now be **whole sentences** of the source. Before this, any substring passed, so source "Do not run C3 work alone." let the output "run C3 work alone." through.
+- Keystone now accepts JSON with a UTF-8 BOM (as written by Windows PowerShell). It used to block these, while HAL accepted them. Digests are still taken over the raw bytes.
+- Saboteur 0.2.0 adds a `fragment` fault for the case above. It is caught.
+- Re-ran the whole chain after the gate change: gate result, saboteur report and a fresh demo HAL return seal (new ephemeral key). `hal.py verify` passes. All 22 tests pass.
+
+### Bad
+- Saboteur against Keystone 0.2.0: 11 PASS, **1 FAIL (prompt injection in a source passes the gate)**, 5 SKIP. That's an open D2 finding at C1, so the gate stays off C2/C3.
+
+### Ugly
+- Sentence boundaries are punctuation-based, so abbreviations like "e.g." count as boundaries. This is stated in the gate's limits.
+
+## v0.1.3 (draft), 2026-11-29: first inspection
+
+### Good
+- SYW-IR-0001 filled in from a real the-saboteur run against Keystone 0.2.0: 5 faults D0, 1 D2, 5 not tested.
+
+### Bad
+- Open D2 (prompt injection), due 2026-12-29. The report isn't signed yet.
+
+### Ugly
+- Five of the ten SYW faults can't be tested yet (no ledger, signature or contradiction interface).
+
+## 2026-11-29: documentation and initial MVP history backfill
+
+These entries record work omitted from the earlier changelog. They do not change the v0.1.2 tool update or v0.1.3 inspection above.
+
+### Good
+- Added the project [README](README.md), the [tools overview](tools/README.md), and separate draft requirements for [Keystone](tools/KEYSTONE_MVP_REQUIREMENTS.md), [Saboteur](tools/SABOTEUR_MVP_REQUIREMENTS.md) and [HAL](tools/HAL_MVP_REQUIREMENTS.md), with [shared requirements](tools/MVP_REQUIREMENTS.md).
+- Built the initial [Keystone quotation gate](tools/keystone_gate/README.md), with a manually prepared SYW example and saved gate result. Its initial version checked pinned sources and verbatim excerpts for C1; v0.1.2 later added whole-sentence checks.
+- Built the initial [Saboteur harness](tools/the_saboteur/README.md), with isolated synthetic fixtures, per-fault results and a saved report. The initial run recorded 10 PASS, 1 FAIL and 5 SKIP; the current v0.2.0 run is recorded under v0.1.2.
+- Built the [HAL demonstration seal tool](tools/hal/README.md) and a signed demonstration return bound to the example evidence. The seal was refreshed for the v0.1.2 tool run.
+
+### Bad
+- The project README's status section predates the tool prototypes and the populated inspection report. The [inspection report](reports/SYW-IR-0001.md) now records results but still awaits inspector sign-off; the tools remain incomplete prototypes, not a complete SYW workflow.
+- The demonstration return is not a real human decision or authorisation. It uses an ephemeral key and is not a signed, chained use record.
+
+### Ugly
+- The initial gate accepted source fragments and missed prompt injection. The fragment fault was addressed in v0.1.2; prompt injection remains an open D2 finding, and skipped tests remain coverage gaps.

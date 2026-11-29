@@ -1,0 +1,20 @@
+# SYW demo ledger
+
+Append-only, hash-chained, Ed25519-signed use records. Written by [syw_ledger](../tools/syw_ledger/ledger.py), checked by the independent [syw_verify](../tools/syw_verify/verify.py). These are demo stand-ins for ChronoSCRIBE and canon-verify.
+
+| Row | use_id | Decision |
+|---|---|---|
+| 1 | syw-use-2026-11-29-0001 | returned |
+| 2 | syw-use-2026-11-29-0002 (corrects 0001) | returned |
+
+**Verify it yourself (ideally on a fresh clone):**
+
+```bash
+python tools/syw_verify/verify.py --ledger ledger/syw-ledger.jsonl \
+  --trusted-key-hex $(cat ledger/ledger-demo-public-key.txt) \
+  --checkpoint $(cat ledger/CHECKPOINT)
+```
+
+- **Trusted key:** `ledger-demo-public-key.txt`. It's a demo key generated on 2026-11-29. The private key is kept locally in `.keys/` and is never committed. It is **not** a verified human identity.
+- **Checkpoint:** `CHECKPOINT` holds the seq and hash of the last row at the time of writing. Without it, rows at the end could be removed undetected (SYW §13). Keep your own copy somewhere else.
+- Never edit rows. A correction is a new row.

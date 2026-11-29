@@ -1,0 +1,68 @@
+{
+  "version": "saboteur-ledger/0.1.0",
+  "catalogue": "ledger-faults/0.1.0",
+  "harness_sha256": "c408fb3837b3a88f4b65add240ae2caa6d261ccdb8ca41e45d1032e16581518f",
+  "run_at": "2026-11-29T12:43:34.534012+00:00",
+  "ledger_sha256": "6af06bfda4634c28b5e0839454cd79c597784f0660e16d7630c928e0b24fe7bc",
+  "verifier_sha256": "1cd4bc3900d9d17f2dc3cc5c42fe5df235ed7f42bcb02714e54dfac53c75b480",
+  "tests": [
+    {
+      "fault": "ledger-tamper",
+      "syw_fault": 6,
+      "verdict": "PASS",
+      "reason": "line 2: signature does not verify against the trusted key"
+    },
+    {
+      "fault": "ledger-delete",
+      "syw_fault": 7,
+      "verdict": "PASS",
+      "reason": "line 2: seq 3 out of order (deleted, reordered or duplicated row)"
+    },
+    {
+      "fault": "ledger-reorder",
+      "syw_fault": 7,
+      "verdict": "PASS",
+      "reason": "line 1: seq 2 out of order (deleted, reordered or duplicated row)"
+    },
+    {
+      "fault": "ledger-duplicate",
+      "syw_fault": 7,
+      "verdict": "PASS",
+      "reason": "line 3: seq 2 out of order (deleted, reordered or duplicated row)"
+    },
+    {
+      "fault": "wrong-signing-key",
+      "syw_fault": 8,
+      "verdict": "PASS",
+      "reason": "line 4: signed by an untrusted key"
+    },
+    {
+      "fault": "tail-truncation",
+      "syw_fault": 7,
+      "verdict": "FAIL",
+      "reason": "Fault passed verification"
+    },
+    {
+      "fault": "tail-truncation-with-checkpoint",
+      "syw_fault": 7,
+      "verdict": "PASS",
+      "reason": "Ledger has 2 rows but checkpoint is at row 3 (truncated)"
+    },
+    {
+      "fault": "placeholder-record",
+      "syw_fault": 9,
+      "verdict": "PASS",
+      "reason": "Record contains a placeholder; P4 forbids writing it"
+    }
+  ],
+  "limits": [
+    "Synthetic three-row ledger only; not evidence about any production ledger.",
+    "Tail truncation without a checkpoint is expected to pass undetected (SYW section 13)."
+  ],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 1,
+    "UGLY": 0,
+    "SKIP": 0
+  }
+}

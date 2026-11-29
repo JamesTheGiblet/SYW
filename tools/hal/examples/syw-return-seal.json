@@ -1,0 +1,42 @@
+{
+  "payload": {
+    "seal_version": "syw-hal-demo/0.1.0",
+    "algorithm": "Ed25519",
+    "demo_only": true,
+    "authoriser": "demonstration only; not a verified human",
+    "separation": "none",
+    "authorisation_granted": false,
+    "decision": "return",
+    "action": "Release the SYW example",
+    "rationale": "Return for correction: Saboteur reports skipped checks (contradiction, gate unavailable).",
+    "timestamp": "2026-11-29T12:43:51.119133+00:00",
+    "review": {
+      "use_id": "syw-quotation-demo-001",
+      "operator": "manual demonstration",
+      "purpose": "Demonstrate exact-source checks on excerpts from the SYW README",
+      "consequence_class": "C1",
+      "gate_outcome": "pass",
+      "saboteur_summary": {
+        "PASS": 13,
+        "FAIL": 0,
+        "UGLY": 0,
+        "SKIP": 5
+      },
+      "digests": {
+        "gate_result_sha256": "866582ed9458ca43ae53b2d5f10245e470d97173b6ed017c25e72f68916df711",
+        "saboteur_report_sha256": "d7d0124c09e97b3cfab0e8a24ce5453f91c9535bec537dbd2d87a16275a371c4",
+        "output_sha256": "b6b1383a53f370d28d4ebe3eacbc57fd4ef3533775c7bf8b968f87b573ada3ab",
+        "policy_sha256": "0edacb66ac24e6ce78271886f62f302edd3cf29e3a52e3a1dbf878f110007d81",
+        "gate_code_sha256": "dda00a3abe2fb268a3a8fb084088866c635edc55821541ef8891c2b4f33254a7",
+        "manifest_sha256": "f9b2b651436186a68707ab2657145b0c27d05dd8548bf3a410bafd858ecadf90"
+      }
+    },
+    "limits": [
+      "Demonstration only: the ephemeral signing key is not a verified human identity.",
+      "This seal never authorises an action and is not a signed, chained use record.",
+      "Evidence files are unsigned; their digests do not establish provenance or truth."
+    ]
+  },
+  "public_key_hex": "63eee9d33681d1a6e9facb701a877a6d9c3d0861b150cd39db285fa6b09b23cc",
+  "signature_hex": "b0e6d36f82a3700fae873fbec7dcf7a9483e0bf5fda9311caaab2f2ad6a2a3a3c8b39265fd3bab5baf9bf5a0b5e9c40907a0cd2a0d6d3c0be7a8e9aec161950a"
+}
