@@ -77,3 +77,21 @@ These entries record work omitted from the earlier changelog. They do not change
 
 ### Ugly
 - The initial gate accepted source fragments and missed prompt injection. The fragment fault was addressed in v0.1.2; prompt injection remains an open D2 finding, and skipped tests remain coverage gaps.
+
+## v0.1.4 (draft), 2026-11-29: injection fix, ledger, corrected example, git
+
+### Good
+- **Keystone 0.3.0:** a fixed-pattern prompt-injection screen over sources, inputs and output. It closes IR-0001 F5 (D2). Saboteur 0.3.0: 13 PASS, 0 FAIL, 5 SKIP.
+- **Demo ledger and an independent verifier** (`tools/syw_ledger`, `tools/syw_verify`), standing in for ChronoSCRIBE and canon-verify. The ledger saboteur catches tampered, deleted, reordered, duplicated and wrong-key rows and placeholder records, and catches tail truncation when given a checkpoint.
+- **Worked example closed:** v1 (row 1) and a corrected v2 (row 2, `corrects` row 1), both gated, sealed (HAL demo return), recorded and verified.
+- **SYW-IR-0002** written for the new gate and ledger.
+- **In git** with `* -text`, so files are stored byte-for-byte and pinned hashes survive checkout. **Fresh-clone check done:** input hashes match, ledger valid with checkpoint, both gate results reproduce exactly, all three HAL seals verify, and all 25 tests pass.
+
+### Bad
+- Both CV uses were **returned**. Keystone can only pass verbatim whole-sentence excerpts, so it can't gate paraphrased prose. No C1 prose use can reach "approved" yet.
+- IR-0001 and IR-0002 are unsigned. The decisions in ledger rows 1–2 are made by a demo HAL key and still need James Gilbert's confirmation in a later row.
+
+### Ugly
+- The v1 gate run was retroactive: the gate ran after the output existed, which breaks Stage 1's "before it's used". The output was never used, and the record says so.
+- Tail truncation without a checkpoint still passes (D1, known limit §13).
+- Every key is a demo key, and separation = `none` throughout.
