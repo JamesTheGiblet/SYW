@@ -11,7 +11,7 @@ python tools\keystone_gate\keystone.py --manifest tools\keystone_gate\examples\s
 python -m unittest discover -s tools\keystone_gate -p test_keystone.py -v
 ```
 
-The [example output](examples/syw-excerpts.txt) was manually prepared from the SYW README; it is not presented as an actual AI use. The [manifest](examples/syw-manifest.json) identifies the use, input, output and each non-empty output line. The [policy](examples/syw-policy.json) defines the permitted source and its expected SHA-256 digest. The [example result](examples/syw-result.json) is a snapshot of a run, not a signed use record.
+The [example output](examples/syw-excerpts.txt) was manually prepared from a [frozen copy of the SYW README](examples/source-README-v0.1.md), so editing the live README doesn't break the pinned hash. It is not presented as an actual AI use. The [manifest](examples/syw-manifest.json) identifies the use, input, output and each non-empty output line. The [policy](examples/syw-policy.json) defines the permitted source and its expected SHA-256 digest. The [example result](examples/syw-result.json) is a snapshot of a run, not a signed use record.
 
 The CLI prints a JSON result and exits `0` for a pass of **these quotation checks only**, or `1` for a block, including malformed inputs and missing files. Argument errors exit `2`. Capture the result separately if needed; the tool does not write or sign a record.
 
@@ -27,7 +27,7 @@ For example, obtain a digest in PowerShell with `(Get-FileHash -Algorithm SHA256
 ## Limits
 
 - A pass means only that every non-empty line is an exact whole-sentence excerpt of an allowed source and the declared files match their pins. It does not show that an excerpt is complete, in context, true, authoritative or appropriate for the purpose.
-- Paraphrases, unsupported scope and C0, C2 or C3 uses block. Contradiction checks, C3 repeat runs and prompt-injection detection are not implemented.
-- Identity, authority and AI provenance are supplied claims, not independently verified. The experimental [Saboteur](../the_saboteur/README.md) tests synthetic fixtures only; no signed append-only record, independent verification or HAL decision is provided.
-- In particular, this tool cannot yet establish that all SYW containment requirements are met, and must not be used by itself to release consequential work. The existing [CV example](../../examples/c1-cv-statement/README.md) remains open; its paraphrased output is not supported by this quotation-only scope.
+- Paraphrases, unsupported scope and C0, C2 or C3 uses block. Contradiction checks and C3 repeat runs are not implemented. Prompt injection is screened with a fixed pattern list over sources, inputs and output (since 0.3.0), so reworded or encoded injections can still pass.
+- Identity, authority and AI provenance are supplied claims, not independently verified. The experimental [Saboteur](../the_saboteur/README.md) tests synthetic fixtures only; signed records and independent verification are handled separately by the demo [ledger](../syw_ledger/README.md) and [verifier](../syw_verify/README.md), and HAL decisions by the [HAL demo](../hal/README.md).
+- In particular, this tool cannot yet establish that all SYW containment requirements are met, and must not be used by itself to release consequential work. Both [CV example](../../examples/c1-cv-statement/README.md) uses are blocked because they paraphrase. This quotation-only scope can't gate reworded prose.
 - Sentence boundaries are punctuation-based, so an abbreviation such as `e.g.` counts as one. A whole sentence can still mislead out of context.

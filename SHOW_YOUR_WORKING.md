@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.1.1 (draft) |
+| **Version** | 0.1.2 (draft) |
 | **Author** | James Gilbert (JamesTheGiblet), Giblets Forge |
 | **Capsule** | `giblets-forge/practice/show-your-working-v1` (`show-your-working.sc.json`) |
 | **Licence** | MSL-1.0 |
@@ -420,6 +420,8 @@ These are part of SYW, not footnotes to it.
 | HAL | Decide | Implemented |
 | Consequence grading tool | All | **Not built** |
 | SYW Inspection Report generator | Report | **Not built** |
+
+This repository's [tools/](tools/README.md) folder also holds small experimental **demo** implementations (Keystone quotation gate, Saboteur, HAL demo seals, and stand-ins for the ChronoSCRIBE ledger and canon-verify). They are dogfooding slices, not the components listed above.
 
 ---
 

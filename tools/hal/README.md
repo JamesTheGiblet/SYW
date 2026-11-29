@@ -2,7 +2,7 @@
 
 This experimental CLI creates an Ed25519-signed **demonstration return or refusal** bound to the current Keystone and Saboteur evidence. It is not a real human seal and cannot approve or authorise an action. It is a small slice of the [HAL MVP requirements](../HAL_MVP_REQUIREMENTS.md), not an implementation of the historical HAL v1/v2 seal format.
 
-The dogfood decision is **return**: the Saboteur report contains a missed prompt-injection fault and skipped checks. The [example seal](examples/syw-return-seal.json) uses a newly generated, ephemeral demonstration key. Its [public key](examples/syw-demo-public-key.txt) is supplied for reproducible signature checks; it is not evidence of a human identity. The private key was not saved.
+The dogfood decision is **return**: the Saboteur report against Keystone 0.3.0 still has skipped checks (contradiction, gate unavailable). The two CV worked-example uses have their own return seals in [examples/c1-cv-statement](../../examples/c1-cv-statement/). The [example seal](examples/syw-return-seal.json) uses a newly generated, ephemeral demonstration key. Its [public key](examples/syw-demo-public-key.txt) is supplied for reproducible signature checks; it is not evidence of a human identity. The private key was not saved.
 
 ## Requirements and tests
 
@@ -31,7 +31,7 @@ python tools\hal\hal.py demo-seal `
   --gate-code tools\keystone_gate\keystone.py `
   --manifest tools\keystone_gate\examples\syw-manifest.json `
   --decision return --action "Release the SYW example" `
-  --rationale "Return for correction: a fault was missed and checks were skipped."
+  --rationale "Return for correction: Saboteur reports skipped checks (contradiction, gate unavailable)."
 ```
 
 The command prints the signed JSON to stdout; save it if required. Each invocation generates a new demonstration key. Only `return` and `refuse` are accepted. There is deliberately no approval command.

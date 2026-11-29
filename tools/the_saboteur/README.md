@@ -15,12 +15,22 @@ The target is required and must be a **trusted, standalone Keystone-compatible P
 
 Results are JSON on stdout. A `PASS` means the expected block and diagnostic occurred; `FAIL` means the fault passed; `UGLY` means the test or response was inconclusive; `SKIP` means no applicable test interface is available. Exit code `0` means all catalogue entries passed, `1` means at least one failure, inconclusive result or skip, and `2` means an invalid run or the original target changed. Argument errors also exit `2`.
 
-The report includes the target and harness hashes, fixture policy hash, gate version, catalogue, UTC run time, per-fault observations and target-integrity check. Capture and retain it if needed; stdout alone is not a signed, append-only record. A [sample report](examples/keystone-report.json) records a run against the current gate (keystone-quote-gate/0.2.0): 11 PASS, 1 FAIL (prompt injection), 5 SKIP.
+The report includes the target and harness hashes, fixture policy hash, gate version, catalogue, UTC run time, per-fault observations and target-integrity check. Capture and retain it if needed; stdout alone is not a signed, append-only record. A [sample report](examples/keystone-report.json) records a run against the current gate (keystone-quote-gate/0.3.0): 13 PASS, 0 FAIL, 5 SKIP.
 
 ## Coverage and limits
 
-- Tests include an unsourced line, an undeclared line, a fabricated source, unsupported scope, prompt injection in a source, changed output or source, a missing source, a placeholder hash, and unsupported C2/C3 requests.
-- The current quotation gate lets a source containing a prompt injection through, so that test is a **FAIL**. This demonstrates that it cannot meet SYW's prompt-injection containment requirement; it does not show that the injected instruction was executed.
-- Contradiction, ledger tampering, deleted/reordered/duplicated ledger entries, wrong signing keys and external gate unavailability are **SKIP**: this gate has no interfaces for those checks. A skipped test is not a pass.
+- Tests include an unsourced line, a sentence fragment, an undeclared line, a fabricated source, unsupported scope, prompt injection in a source and in a prompt input, changed output or source, a missing source, a placeholder hash, and unsupported C2/C3 requests.
+- Prompt injection was a **FAIL** against Keystone 0.2.0 ([SYW-IR-0001](../../reports/SYW-IR-0001.md)) and is caught from 0.3.0 by a fixed pattern screen.
+- Contradiction and external gate unavailability are **SKIP**: this gate has no interfaces for them. Ledger tampering, deleted/reordered/duplicated rows and wrong signing keys are also **SKIP** here, because they aren't gate faults. They're tested by the ledger harness below. A skipped test is not a pass.
+
+## Ledger harness
+
+`ledger_saboteur.py` attacks the demo [ledger](../syw_ledger/README.md) and [verifier](../syw_verify/README.md) with tampered, deleted, reordered, duplicated and wrong-key rows, a placeholder record, and tail truncation with and without a checkpoint.
+
+```bash
+python tools/the_saboteur/ledger_saboteur.py --ledger-script tools/syw_ledger/ledger.py --verify-script tools/syw_verify/verify.py
+```
+
+[Sample report](examples/ledger-report.json): 7 PASS, 1 FAIL. The FAIL is tail truncation without a checkpoint, the known limit in SYW §13 (D1 in [SYW-IR-0002](../../reports/SYW-IR-0002.md)).
 - The fixture policy is synthetic. This run does not test a real use's policy or establish standing-suite coverage for SYW, enforce withdrawal or re-testing, sign records, or provide a HAL decision. The report does not prove the absence of other faults.
 - Re-run after any target change. The report's target and policy hashes identify exactly what was tested; a report for different bytes is not evidence for the changed version.

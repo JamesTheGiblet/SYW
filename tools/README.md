@@ -1,6 +1,6 @@
 # SYW tools
 
-This folder contains draft MVP requirements for three separate tools supporting [Show Your Working](../SHOW_YOUR_WORKING.md):
+This folder contains draft MVP requirements for three separate tools, plus experimental demo implementations, supporting [Show Your Working](../SHOW_YOUR_WORKING.md):
 
 - **[Keystone](KEYSTONE_MVP_REQUIREMENTS.md)** — contain AI output using deterministic rules.
 - **[Saboteur](SABOTEUR_MVP_REQUIREMENTS.md)** — test containment with controlled faults.
@@ -15,3 +15,21 @@ An experimental, quotation-only [Keystone CLI](keystone_gate/README.md) is avail
 An experimental [Saboteur CLI](the_saboteur/README.md) tests that Keystone implementation with disposable fixtures. It reports missed and untestable faults; it does not yet meet the full SYW testing requirements.
 
 A demonstration-only [HAL seal CLI](hal/README.md) signs returns or refusals using ephemeral keys. It cannot issue an approval or establish human identity.
+
+A demo [ledger](syw_ledger/README.md) (stand-in for ChronoSCRIBE) and an independent [verifier](syw_verify/README.md) (stand-in for canon-verify) hold and check the signed, chained use records in [../ledger](../ledger/README.md).
+
+**Run every check at once:** `python tools/check.py`.
+
+## Current versions
+
+| Tool | Version | Latest evidence |
+|---|---|---|
+| Keystone gate | keystone-quote-gate/0.3.0 | Saboteur: 13 PASS · 0 FAIL · 5 SKIP |
+| Saboteur (gate) | saboteur-keystone/0.3.0 | [keystone-report.json](the_saboteur/examples/keystone-report.json) |
+| Saboteur (ledger) | saboteur-ledger/0.1.0 | [ledger-report.json](the_saboteur/examples/ledger-report.json): 7 PASS · 1 FAIL |
+| HAL | syw-hal-demo/0.1.0 | return seals only |
+| Ledger / verifier | syw-ledger-demo/0.1.0 / syw-verify-demo/0.1.0 | 2 rows, valid |
+
+## Keeping evidence and docs in sync
+
+Any change to `keystone.py` changes its hash, so the old gate results, saboteur reports and HAL seals stop matching it. After a change: re-run the saboteur, regenerate the gate results and seals, update the table above and the tool READMEs, add a CHANGELOG entry, and write a new inspection report rather than editing an old one. `tools/check.py` fails if any of this is out of step.

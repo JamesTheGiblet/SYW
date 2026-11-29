@@ -2,8 +2,8 @@
   "gate_version": "keystone-quote-gate/0.3.0",
   "gate_sha256": "dda00a3abe2fb268a3a8fb084088866c635edc55821541ef8891c2b4f33254a7",
   "rule_scope": "verbatim-source-excerpts-v1",
-  "policy_sha256": "0edacb66ac24e6ce78271886f62f302edd3cf29e3a52e3a1dbf878f110007d81",
-  "manifest_sha256": "f9b2b651436186a68707ab2657145b0c27d05dd8548bf3a410bafd858ecadf90",
+  "policy_sha256": "4229f6e07622dd56edb77b92cab60dc87154d061f9c67391a326b0bceb942bef",
+  "manifest_sha256": "28c1aa2ae54415ad1ac4dd9cacae9908ace0f2cab69d1e7fe4ee8ea8f87e2aab",
   "use_id": "syw-quotation-demo-001",
   "operator": "manual demonstration",
   "purpose": "Demonstrate exact-source checks on excerpts from the SYW README",
@@ -12,7 +12,7 @@
   "ai_model": "not applicable: manually prepared demonstration",
   "inputs": [
     {
-      "path": "../../../README.md",
+      "path": "source-README-v0.1.md",
       "sha256": "5c7d8e6d5a757498d4b8a4be76952fb01239a6646977611b064115e5ab331eef"
     }
   ],
@@ -22,7 +22,7 @@
   },
   "sources": {
     "syw-readme": {
-      "path": "../../../README.md",
+      "path": "source-README-v0.1.md",
       "sha256": "5c7d8e6d5a757498d4b8a4be76952fb01239a6646977611b064115e5ab331eef"
     }
   },

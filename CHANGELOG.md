@@ -95,3 +95,16 @@ These entries record work omitted from the earlier changelog. They do not change
 - The v1 gate run was retroactive: the gate ran after the output existed, which breaks Stage 1's "before it's used". The output was never used, and the record says so.
 - Tail truncation without a checkpoint still passes (D1, known limit §13).
 - Every key is a demo key, and separation = `none` throughout.
+
+## v0.1.5 (draft), 2026-11-29: documentation kept in sync
+
+### Good
+- Brought every README up to date with Keystone 0.3.0, the ledger and verifier, the closed worked example and both inspection reports. The spec is now v0.1.2 (§15 notes the demo tools).
+- New `tools/check.py`: re-runs the tests, reproduces every gate result, verifies every HAL seal and the ledger (with its checkpoint), checks that the saboteur reports match the current code, checks that the docs quote the current versions and counts, and checks that every markdown link resolves.
+- New `CLAUDE.md`: the rule for keeping docs and evidence in step after every change.
+
+### Bad
+- On its first run, `check.py` caught real drift: the tool demo pinned the live `README.md`, so editing the README broke the demo's evidence. The demo now pins a frozen copy (`source-README-v0.1.md`, same hash as the original pin). Its gate result and HAL seal were regenerated, with a new demo key.
+
+### Ugly
+- Until now the docs were kept in step by hand, and that had already failed once without anyone noticing.
