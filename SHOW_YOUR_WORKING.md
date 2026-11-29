@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| **Version** | 0.1.2 (draft) |
+| **Version** | 0.1.3 (draft) |
 | **Author** | James Gilbert (JamesTheGiblet), Giblets Forge |
 | **Capsule** | `giblets-forge/practice/show-your-working-v1` (`show-your-working.sc.json`) |
-| **Licence** | MSL-1.0 |
+| **Licence** | CC BY 4.0 (method and docs) · MIT (tools) — see [LICENSE](LICENSE) |
 | **Next review** | 2027-02-27 |
 
 ---

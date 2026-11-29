@@ -108,3 +108,14 @@ These entries record work omitted from the earlier changelog. They do not change
 
 ### Ugly
 - Until now the docs were kept in step by hand, and that had already failed once without anyone noticing.
+
+## v0.1.6 (draft), 2026-11-29: licence
+
+### Good
+- Licence changed from MSL-1.0 to standard licences: **CC BY 4.0** for the method, docs and templates, and **MIT** for `tools/`. Added a `LICENSE` file. Spec bumped to v0.1.3.
+
+### Bad
+- Frozen evidence copies (`source-*.md`) still say MSL-1.0. They're hash-pinned records of earlier versions and can't be edited. The current licence is in `LICENSE`.
+
+### Ugly
+- Nothing new.

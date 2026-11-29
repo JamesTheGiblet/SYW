@@ -33,4 +33,4 @@ SYW records how AI was used; it does not trace AI reasoning or prove the output 
 
 ## Licence
 
-MSL-1.0, as stated in the [full method](SHOW_YOUR_WORKING.md).
+The method, docs and templates are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): use and adapt them freely, with credit. The code in `tools/` is MIT. See [LICENSE](LICENSE).
