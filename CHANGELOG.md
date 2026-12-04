@@ -214,3 +214,15 @@ Follows up the v1.0.0 Ugly entry ("The compliance matrix hasn't been re-mapped f
 
 ### Ugly
 - The row is signed with the demo ledger key, not a verified identity, and separation is `none`. Earlier AI-assisted sessions on this repo remain unrecorded.
+
+## v1.1.2 (draft), 2026-12-04: verify what's live
+
+### Good
+- Spec v1.1.1 (capsule `show-your-working-v4`). Stage 4 now requires, where output is published or deployed, a check that **what's live is what was checked**: fetch the live output and compare its hash with the checked output. It's added as a requirement, a step in the procedure and a line in the *AI used to build* table. Section 13 adds the limit: a match holds only at the moment of checking.
+- The project template's `testing.md` has a row for the live check, and its `SYW.md` points at 1.1.1.
+
+### Bad
+- Found by the first real use. On the SYW website's first publish, the gate passed, but GitHub Pages was set to build from the branch, so the unchecked README went live for about 10 minutes. The gate checked the build correctly; nothing checked what was actually served.
+
+### Ugly
+- The live check is manual for now, on the site as everywhere else. The SYW website stays pinned to v1.1.0 until it's re-pinned.

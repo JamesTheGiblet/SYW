@@ -13,6 +13,7 @@
 | Claim | How it's checked | Evidence | Last result |
 |---|---|---|---|
 | <...> | <test, inspection, measurement> | <file, report or log> | <pass / fail, date> |
+| What's live is what was checked (if published or deployed) | Live output hash equals the checked build | <fetch and compare> | <pass / fail, date> |
 
 ## Controls
 
