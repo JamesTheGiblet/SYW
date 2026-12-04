@@ -226,3 +226,20 @@ Follows up the v1.0.0 Ugly entry ("The compliance matrix hasn't been re-mapped f
 
 ### Ugly
 - The live check is manual for now, on the site as everywhere else. The SYW website stays pinned to v1.1.0 until it's re-pinned.
+
+## v1.1.3 (draft), 2026-12-04: sign-offs and confirmations
+
+Follows up v0.1.4's Bad entry (reports unsigned; rows 1–2 awaiting James Gilbert's confirmation), which stays as written.
+
+### Good
+- Ledger row 4: James Gilbert signs off inspection reports SYW-IR-0001 and SYW-IR-0002, pinned by sha256. The reports themselves aren't edited.
+- Ledger row 5: James Gilbert confirms the decisions in rows 1 and 2: both **returned**.
+- Ledger row 6: records the follow-up build session for spec v1.1.1 (commit 7988ffb).
+- The SYW-site ledger gets a matching follow-up row for its commit df319ef.
+
+### Bad
+- Signing off doesn't close the reports' open remedial actions. They stay open until a later row or report closes them.
+
+### Ugly
+- Each session record's own commit lands after the record, so it's covered by the next one. That's a structural gap, not an oversight.
+- The decisions are recorded at James Gilbert's instruction in an AI session and signed with the demo key, not by him personally.
