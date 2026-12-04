@@ -11,6 +11,7 @@ Append-only, hash-chained, Ed25519-signed use records. Written by [syw_ledger](.
 | 5 | syw-use-2026-12-04-0003 (James Gilbert confirms rows 1 and 2) | returned |
 | 6 | syw-use-2026-12-04-0004 (build session: spec v1.1.1) | approved |
 | 7 | syw-use-2026-12-04-0005 (build session: spec v1.1.2) | approved |
+| 8 | syw-use-2026-12-04-0006 (build session: v1.0 fields enforced, spec v1.1.3; first row written by ledger 0.2.0) | approved |
 
 **Verify it yourself (ideally on a fresh clone):**
 

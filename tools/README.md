@@ -30,7 +30,7 @@ Since ledger 0.2.0 and verifier 0.2.0, the demo ledger refuses records that brea
 | Saboteur (gate) | saboteur-keystone/0.3.0 | [keystone-report.json](the_saboteur/examples/keystone-report.json) |
 | Saboteur (ledger) | saboteur-ledger/0.2.0 | [ledger-report.json](the_saboteur/examples/ledger-report.json): 13 PASS · 1 FAIL |
 | HAL | syw-hal-demo/0.1.0 | return seals only |
-| Ledger / verifier | syw-ledger-demo/0.2.0 / syw-verify-demo/0.2.0 | 7 rows, valid (all written by 0.1.0) |
+| Ledger / verifier | syw-ledger-demo/0.2.0 / syw-verify-demo/0.2.0 | 8 rows, valid (rows 1–7 written by 0.1.0) |
 
 ## Keeping evidence and docs in sync
 

@@ -290,3 +290,15 @@ Follows up v1.0.0's limit that the demo tools don't record the v1.0 fields, whic
 ### Ugly
 - A key holder could label a new row with the old writer version to skip the field checks.
 - Keystone and HAL still predate v1.0.
+
+## v1.1.7 (draft), 2026-12-04: session for v1.1.3 recorded
+
+### Good
+- Ledger row 8 records commits `bccdff3` (row 7's own commit) and `1fd3207` (the v1.0 field rules), approved by James Gilbert. It's the first row written by ledger 0.2.0, so the new field rules checked it when it was written, and the verifier checks it again. The ledger verifies against its checkpoint.
+
+### Bad
+- This commit comes after row 8 and is covered by the next session record.
+- SYW-IR-0003 still awaits sign-off.
+
+### Ugly
+- Nothing new.
