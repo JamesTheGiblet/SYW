@@ -302,3 +302,16 @@ Follows up v1.0.0's limit that the demo tools don't record the v1.0 fields, whic
 
 ### Ugly
 - Nothing new.
+
+## v1.1.8 (draft), 2026-12-04: SYW-IR-0003 signed off
+
+Follows up v1.1.7's Bad entry (SYW-IR-0003 awaiting sign-off), which stays as written.
+
+### Good
+- Ledger row 9: James Gilbert signs off SYW-IR-0003, pinned by sha256, having read it in full. The report itself isn't edited.
+
+### Bad
+- Signing off doesn't close the report's remedial actions: the outside checkpoint (due 2027-02-27) and the decision on rows 1–2 stay open.
+
+### Ugly
+- Recorded at James Gilbert's instruction in an AI session and signed with the demo key, not by him personally.
