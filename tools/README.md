@@ -18,7 +18,7 @@ A demonstration-only [HAL seal CLI](hal/README.md) signs returns or refusals usi
 
 A demo [ledger](syw_ledger/README.md) (stand-in for ChronoSCRIBE) and an independent [verifier](syw_verify/README.md) (stand-in for canon-verify) hold and check the signed, chained use records in [../ledger](../ledger/README.md).
 
-These demos predate spec v1.0.0. They don't yet record the v1.0 fields (`instruction_hashes`, `personal_data`, `authoriser_statement`, `mandate_ref`), and agent mandates and the erasable personal-data store aren't built (see [spec §15](../SHOW_YOUR_WORKING.md#15-what-syw-is-built-from)).
+These demos predate spec v1.0.0. They don't yet record the v1.0 fields (`instruction_hashes`, `personal_data`, `authoriser_statement`, `mandate_ref`), and agent mandates and the erasable personal-data store aren't built (see [spec section 15](../SHOW_YOUR_WORKING.md#15-what-syw-is-built-from)).
 
 **Run every check at once:** `python tools/check.py`.
 

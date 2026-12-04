@@ -38,15 +38,15 @@ One real AI use taken through all five stages. This one isn't made up: the outpu
 
 **Claim-to-source trace.** This is what the C1 rule "unsourced claims rejected" has to establish. I've done it by hand here. The Keystone Gate has to do it deterministically.
 
-| # | Claim in output | Source (SHOW_YOUR_WORKING.md §2) | Result |
+| # | Claim in output | Source (SHOW_YOUR_WORKING.md section 2) | Result |
 |---|---|---|---|
 | 1 | Former carpenter | "carpenter, caretaker, fire door inspector" | sourced |
 | 2 | Former caretaker | same | sourced |
 | 3 | Former fire door inspector | same | sourced |
 | 4 | Now applies the same discipline to AI | "now applying the same discipline to AI" | sourced |
-| 5 | Author of SYW | header table: Author, James Gilbert | **out of scope:** in the document, but not in §2 |
-| 6 | SYW is a safe system of work for using AI | §2 "A safe system of work for using AI" | sourced |
-| 7 | Contained, tested, recorded, verifiable, signed off by a named human | §1 the five bullet points | **out of scope:** in the document, but not in §2 |
+| 5 | Author of SYW | header table: Author, James Gilbert | **out of scope:** in the document, but not in section 2 |
+| 6 | SYW is a safe system of work for using AI | Section 2 "A safe system of work for using AI" | sourced |
+| 7 | Contained, tested, recorded, verifiable, signed off by a named human | Section 1 the five bullet points | **out of scope:** in the document, but not in section 2 |
 
 **Finding:** the prompt limited the AI to section 2, but claims 5 and 7 come from the header and section 1. They're true, but they break the declared scope, which is fault 4 in the catalogue. A correct gate should block this output, and the recommended decision is **returned**. The output is kept as produced, because rows are forward only. A corrected draft would be a new use record with `corrects: syw-use-2026-11-29-0001`.
 
@@ -73,7 +73,7 @@ At C1: the record must verify on a **fresh clone**.
 ```bash
 git clone <repo> /tmp/syw-fresh && cd /tmp/syw-fresh
 canon-verify --key <operator did:key> <ledger path>   # MUST-RUN
-sha256sum examples/c1-cv-statement/*.txt examples/c1-cv-statement/source-*.md   # must match the table in §1
+sha256sum examples/c1-cv-statement/*.txt examples/c1-cv-statement/source-*.md   # must match the table in section 1
 ```
 
 ## 5. Decide
@@ -81,7 +81,7 @@ sha256sum examples/c1-cv-statement/*.txt examples/c1-cv-statement/source-*.md   
 Run the [permit to work](../../templates/permit-to-work.md), then `hal.py seal`.
 
 - **Separation:** `none`. James is operator and authoriser. That's allowed at C1 (only C2 wants a distinct authoriser, and C3 refuses single-operator work), but it must be stated.
-- **Decision:** `MUST-RUN`. The recommendation is **returned**, because of the scope finding in §1. Also check whether "former" is accurate.
+- **Decision:** `MUST-RUN`. The recommendation is **returned**, because of the scope finding in section 1. Also check whether "former" is accurate.
 
 ## What this example shows
 

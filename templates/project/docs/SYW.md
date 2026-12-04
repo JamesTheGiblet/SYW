@@ -8,7 +8,7 @@ This project follows the Project Assurance Framework and applies the SYW code of
 
 | | |
 |---|---|
-| **SYW version** | <1.0.0> |
+| **SYW version** | <1.1.0> |
 | **Pinned to** | <github.com/JamesTheGiblet/SYW at commit `<hash>`> |
 | **Accountable person** | <name> |
 | **Last reviewed** | <YYYY-MM-DD> |
@@ -17,11 +17,26 @@ If SYW changes, this project keeps to the pinned version until this file is upda
 
 ## AI use
 
-<If no AI was used, write "No AI was used in this project." and delete the rest of this section.>
+<If no AI was used at all, write "No AI was used in this project." and delete both tables.>
 
-| What AI was used for | Provider / model | Class (C0–C3) | Records |
-|---|---|---|---|
-| <...> | <...> | <...> | <ledger, use records or folder> |
+### AI used to build it
+
+Code, documents, tests or configuration produced with AI assistance. One record per session or pull request (SYW section 8, *AI used to build*).
+
+| Session or PR | Purpose | Provider / model | Instructions (file and hash) | Class | Commits | Approved by | Record |
+|---|---|---|---|---|---|---|---|
+| <YYYY-MM-DD> | <...> | <...> | <`CLAUDE.md` sha256:...> | <C0–C3> | <hashes> | <name> | <ledger row> |
+
+- **Checks that must pass before merge:** <command, e.g. `python tools/check.py`>
+- **What stops the AI merging or pushing its own work:** <review rule, hook, branch protection>
+
+### AI used in the running system
+
+AI the system itself calls when it runs.
+
+| What AI is used for | Provider / model | Class (C0–C3) | Gate | Records |
+|---|---|---|---|---|
+| <...> | <...> | <...> | <...> | <ledger, use records or folder> |
 
 ## Controls and testing
 

@@ -179,3 +179,27 @@ Follows up the v1.0.0 Ugly entry ("The compliance matrix hasn't been re-mapped f
 
 ### Ugly
 - The framework widens the scope beyond AI use. SYW itself stays limited to AI use. The framework is the general layer and is called a template, not a standard.
+
+## v1.0.4 (draft), 2026-12-04: "section", not the section sign
+
+### Good
+- Live documents now say "section 7" instead of using the section sign: CLAUDE.md, the compliance matrix, the worked example README, the ledger README, the tools README and the saboteur README.
+
+### Bad
+- Earlier changelog entries and the inspection reports SYW-IR-0001 and SYW-IR-0002 still use the sign. They're forward-only records and stay as written.
+
+### Ugly
+- Nothing new.
+
+## v1.1.0 (draft), 2026-12-04: AI used to build
+
+### Good
+- Spec v1.1.0 (capsule `show-your-working-v3`). Section 3 now names AI used to *build* a system as in scope, alongside AI running inside it. A new part of section 8, *AI used to build*, makes the session (or pull request) the unit of record and maps the five stages onto tests, reviewed commits and version control. The AI must never merge, push or release its own work.
+- The project template's `docs/SYW.md` now has two tables: AI used to build it, and AI used in the running system.
+- Section 13 adds the limits of a session record, and section 15 lists build-session tooling as not built.
+
+### Bad
+- Most of this repo was built with AI assistance before v1.1, and those sessions weren't recorded. Only today's session (2026-12-04) is recorded, in the ledger, written by hand.
+
+### Ugly
+- A session record shows what a session was for and which commits it made, not every prompt. Nor can it prove the reviewer understood every line.

@@ -23,5 +23,5 @@ After any change, before you finish:
 - Edit or delete ledger rows (`ledger/syw-ledger.jsonl`). Append with `tools/syw_ledger/ledger.py`, then update `ledger/CHECKPOINT` and the table in `ledger/README.md`.
 - Commit anything in `.keys/` or any `*.pem`.
 - Sign or approve on the human's behalf. Inspection sign-offs and HAL decisions belong to James Gilbert.
-- Write "eliminates", or claim to trace AI reasoning (see the wording rule in §4 of the spec).
+- Write "eliminates", or claim to trace AI reasoning (see the wording rule in section 4 of the spec).
 - Let git change line endings. `.gitattributes` has `* -text`, so pinned hashes depend on exact bytes.

@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Version** | 1.0.0 (draft) |
+| **Version** | 1.1.0 (draft) |
 | **Author** | James Gilbert (JamesTheGiblet), Giblets Forge |
-| **Capsule** | `giblets-forge/practice/show-your-working-v2` (`show-your-working.sc.json`) |
+| **Capsule** | `giblets-forge/practice/show-your-working-v3` (`show-your-working.sc.json`) |
 | **Licence** | CC BY 4.0 (method and docs) · MIT (tools) — see [LICENSE](LICENSE) |
 | **Next review** | 2027-03-04 |
 | **See also** | [Induction card](SYW-CARD.md) · [Templates](templates/) · [Worked example](examples/c1-cv-statement/README.md) · [Ledger](ledger/README.md) · [Tools](tools/README.md) · [Compliance matrix](COMPLIANCE_MATRIX.md) · [Project Assurance Framework](PROJECT_ASSURANCE.md) · [Changelog](CHANGELOG.md) |
@@ -111,6 +111,7 @@ SYW applies whenever AI contributes to an outcome with a consequence. **It gover
 **In scope**
 - Any task where AI output is used to inform, produce or trigger something with a consequence: reports, assessments, recommendations, code, specifications, decisions, professional documents
 - Automation and agent systems, where AI output triggers actions without a person reading each one (see [Stage 5](#stage-5-decide), *Agents and automation*)
+- **AI used to build a system**, as well as AI running inside it: code, documents, tests and configuration produced with AI assistance (see [Stage 5](#stage-5-decide), *AI used to build*)
 - AI from any provider, hosted or local: Claude, ChatGPT, Gemini, Copilot, DeepSeek, Mimir, LLLM, and whatever comes next
 - The full path: input → AI output → checks → human decision → record
 
@@ -368,6 +369,25 @@ Under a mandate:
 
 The mandate itself is a C1+ use: it gets a use record and a seal like any other.
 
+#### AI used to build
+
+Building a system with an AI assistant produces many changes in one working session. A use record for every prompt would be unworkable, and a record nobody keeps protects nobody. For build work, the **unit of record is the session** (or the pull request), and the stages map onto ordinary engineering controls:
+
+| Stage | For AI used to build |
+|---|---|
+| **Contain** | Automated tests and checks must pass before any change is merged. The AI works under written instructions (for example a `CLAUDE.md`) that act as its mandate. |
+| **Test** | The checks themselves are tested, by deliberately breaking things and confirming the checks catch it. |
+| **Record** | One use record per session or pull request: the model and version, a hash of the instructions in force, what the session was for, and the commits it produced. Version control history is the detailed trail. |
+| **Verify** | Anyone can re-run the checks on a fresh clone and compare commit hashes with the record. Signed commits strengthen this. |
+| **Decide** | A named person reviews and approves each commit or merge. **The AI never merges or publishes its own work.** |
+
+Requirements:
+- **MUST** classify build work by what the system will do, not by how much code changed. Code for a C2 system is C2 work.
+- **MUST** record every session that produced merged changes, including sessions whose changes were later reverted.
+- **MUST** mark AI-assisted commits (for example with a `Co-Authored-By` line) so they can be traced to a session.
+- **MUST NOT** let an AI session approve, merge, push or release its own changes. Technical controls that enforce this (such as a hook that blocks pushes) **SHOULD** be used and recorded.
+- **SHOULD** keep the session's instructions under version control, so the hash in the record can be checked.
+
 ---
 
 ## 9. Permit to work
@@ -502,6 +522,7 @@ These are part of SYW, not footnotes to it.
 - **Human factor:** a Responsible Person can still approve something wrong. SYW makes that visible afterwards; it doesn't prevent it.
 - **Competence is self-stated:** the authoriser's competence statement is a declaration, not a qualification check. Inspection can question it; SYW can't prove it.
 - **Mandate sampling:** under a mandate, actions that aren't sampled are gated and recorded but not reviewed by a person. Faults the gate can't see may go unnoticed until sampled.
+- **Build sessions:** a session record shows what the session was for and which commits it produced. It doesn't show every prompt, and it can't prove that the person reviewing understood every line.
 - **Erasure:** once personal data is erased, the record can no longer show what the content was, only that it existed and was checked.
 
 ---
@@ -538,6 +559,7 @@ These are part of SYW, not footnotes to it.
 | SYW Inspection Report generator | Report | **Not built** |
 | Agent mandates | Decide | **Not built** |
 | Erasable personal-data store | Record | **Not built** |
+| Build-session record tooling | Record | **Not built** (records are written by hand) |
 
 This repository's [tools/](tools/README.md) folder also holds small experimental **demo** implementations (Keystone quotation gate, Saboteur, HAL demo seals, and stand-ins for the ChronoSCRIBE ledger and canon-verify). They are dogfooding slices, not the components listed above. They predate v1.0 and don't yet record the new v1.0 fields (`instruction_hashes`, `personal_data`, `authoriser_statement`, `mandate_ref`).
 

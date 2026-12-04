@@ -16,5 +16,5 @@ python tools/syw_verify/verify.py --ledger ledger/syw-ledger.jsonl \
 ```
 
 - **Trusted key:** `ledger-demo-public-key.txt`. It's a demo key generated on 2026-11-29. The private key is kept locally in `.keys/` and is never committed. It is **not** a verified human identity.
-- **Checkpoint:** `CHECKPOINT` holds the seq and hash of the last row at the time of writing. Without it, rows at the end could be removed undetected (SYW §13). Keep your own copy somewhere else.
+- **Checkpoint:** `CHECKPOINT` holds the seq and hash of the last row at the time of writing. Without it, rows at the end could be removed undetected (SYW section 13). Keep your own copy somewhere else.
 - Never edit rows. A correction is a new row.

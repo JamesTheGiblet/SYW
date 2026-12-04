@@ -31,6 +31,6 @@ The report includes the target and harness hashes, fixture policy hash, gate ver
 python tools/the_saboteur/ledger_saboteur.py --ledger-script tools/syw_ledger/ledger.py --verify-script tools/syw_verify/verify.py
 ```
 
-[Sample report](examples/ledger-report.json): 7 PASS, 1 FAIL. The FAIL is tail truncation without a checkpoint, the known limit in SYW §13 (D1 in [SYW-IR-0002](../../reports/SYW-IR-0002.md)).
+[Sample report](examples/ledger-report.json): 7 PASS, 1 FAIL. The FAIL is tail truncation without a checkpoint, the known limit in SYW section 13 (D1 in [SYW-IR-0002](../../reports/SYW-IR-0002.md)).
 - The fixture policy is synthetic. This run does not test a real use's policy or establish standing-suite coverage for SYW, enforce withdrawal or re-testing, sign records, or provide a HAL decision. The report does not prove the absence of other faults.
 - Re-run after any target change. The report's target and policy hashes identify exactly what was tested; a report for different bytes is not evidence for the changed version.
