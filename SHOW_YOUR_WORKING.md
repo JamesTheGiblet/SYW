@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Version** | 1.1.2 (draft) |
+| **Version** | 1.1.3 (draft) |
 | **Author** | James Gilbert (JamesTheGiblet), Giblets Forge |
-| **Capsule** | `giblets-forge/practice/show-your-working-v5` (`show-your-working.sc.json`) |
+| **Capsule** | `giblets-forge/practice/show-your-working-v6` (`show-your-working.sc.json`) |
 | **Licence** | CC BY 4.0 (method and docs) · MIT (tools) — see [LICENSE](LICENSE) |
 | **Next review** | 2027-03-04 |
 | **See also** | [Induction card](SYW-CARD.md) · [Templates](templates/) · [Worked example](examples/c1-cv-statement/README.md) · [Ledger](ledger/README.md) · [Tools](tools/README.md) · [Compliance matrix](COMPLIANCE_MATRIX.md) · [Project Assurance Framework](PROJECT_ASSURANCE.md) · [Changelog](CHANGELOG.md) |
@@ -566,7 +566,7 @@ These are part of SYW, not footnotes to it.
 | Erasable personal-data store | Record | **Not built** |
 | Build-session record tooling | Record | **Not built** (records are written by hand) |
 
-This repository's [tools/](tools/README.md) folder also holds small experimental **demo** implementations (Keystone quotation gate, Saboteur, HAL demo seals, and stand-ins for the ChronoSCRIBE ledger and canon-verify). They are dogfooding slices, not the components listed above. They predate v1.0 and don't yet record the new v1.0 fields (`instruction_hashes`, `personal_data`, `authoriser_statement`, `mandate_ref`).
+This repository's [tools/](tools/README.md) folder also holds small experimental **demo** implementations (Keystone quotation gate, Saboteur, HAL demo seals, and stand-ins for the ChronoSCRIBE ledger and canon-verify). They are dogfooding slices, not the components listed above. Since ledger 0.2.0, the demo ledger refuses records that break the v1.0 field rules (`instruction_hashes`, `personal_data`, `authoriser_statement`, `mandate_ref`), and the verifier checks them independently. It checks that the fields are present and well formed, not that they're true. Rows written before 0.2.0 are checked for integrity only.
 
 ---
 

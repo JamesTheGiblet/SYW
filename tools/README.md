@@ -18,7 +18,7 @@ A demonstration-only [HAL seal CLI](hal/README.md) signs returns or refusals usi
 
 A demo [ledger](syw_ledger/README.md) (stand-in for ChronoSCRIBE) and an independent [verifier](syw_verify/README.md) (stand-in for canon-verify) hold and check the signed, chained use records in [../ledger](../ledger/README.md).
 
-These demos predate spec v1.0.0. They don't yet record the v1.0 fields (`instruction_hashes`, `personal_data`, `authoriser_statement`, `mandate_ref`), and agent mandates and the erasable personal-data store aren't built (see [spec section 15](../SHOW_YOUR_WORKING.md#15-what-syw-is-built-from)).
+Since ledger 0.2.0 and verifier 0.2.0, the demo ledger refuses records that break the spec v1.0 field rules (`instruction_hashes`, `personal_data`, `authoriser_statement`, `mandate_ref`), and the verifier checks them independently. Both check that the fields are present and well formed, not that they're true. Rows written by ledger 0.1.0 are checked for integrity only. The Keystone gate and HAL demos predate v1.0, and agent mandates and the erasable personal-data store aren't built (see [spec section 15](../SHOW_YOUR_WORKING.md#15-what-syw-is-built-from)).
 
 **Run every check at once:** `python tools/check.py`.
 
@@ -28,9 +28,9 @@ These demos predate spec v1.0.0. They don't yet record the v1.0 fields (`instruc
 |---|---|---|
 | Keystone gate | keystone-quote-gate/0.3.0 | Saboteur: 13 PASS · 0 FAIL · 5 SKIP |
 | Saboteur (gate) | saboteur-keystone/0.3.0 | [keystone-report.json](the_saboteur/examples/keystone-report.json) |
-| Saboteur (ledger) | saboteur-ledger/0.1.0 | [ledger-report.json](the_saboteur/examples/ledger-report.json): 7 PASS · 1 FAIL |
+| Saboteur (ledger) | saboteur-ledger/0.2.0 | [ledger-report.json](the_saboteur/examples/ledger-report.json): 13 PASS · 1 FAIL |
 | HAL | syw-hal-demo/0.1.0 | return seals only |
-| Ledger / verifier | syw-ledger-demo/0.1.0 / syw-verify-demo/0.1.0 | 7 rows, valid |
+| Ledger / verifier | syw-ledger-demo/0.2.0 / syw-verify-demo/0.2.0 | 7 rows, valid (all written by 0.1.0) |
 
 ## Keeping evidence and docs in sync
 

@@ -6,6 +6,7 @@ Stand-in for ChronoSCRIBE. Rows are only ever appended; nothing here edits or re
 import argparse
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -14,7 +15,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 
-VERSION = "syw-ledger-demo/0.1.0"
+VERSION = "syw-ledger-demo/0.2.0"
 GENESIS = "0" * 64
 PLACEHOLDERS = ("MUST-RUN", "COMPUTE-ON-FREEZE")
 
@@ -35,6 +36,35 @@ def contains_placeholder(value):
     if isinstance(value, list):
         return any(contains_placeholder(v) for v in value)
     return False
+
+
+CLASSES = ("C0", "C1", "C2", "C3")
+HEX64 = re.compile(r"[0-9a-f]{64}")
+
+
+def v1_problems(record):
+    """The spec v1.0 fields this writer enforces (spec section 10). Returns what's wrong, if anything."""
+    problems = []
+    cls = record.get("consequence_class")
+    if cls not in CLASSES:
+        problems.append("consequence_class must be C0, C1, C2 or C3")
+    if not isinstance(record.get("personal_data"), bool):
+        problems.append("personal_data must be true or false")
+    if "ai_model" in record:
+        hashes = record.get("instruction_hashes")
+        if not isinstance(hashes, list) or not hashes or not all(
+                isinstance(h, dict) and isinstance(h.get("sha256"), str) and HEX64.fullmatch(h["sha256"])
+                for h in hashes):
+            problems.append("instruction_hashes must list the sha256 of each instruction in force")
+    if cls in ("C1", "C2", "C3"):
+        st = record.get("authoriser_statement")
+        if not isinstance(st, dict) or not all(st.get(k) is True for k in ("competence", "time", "information")):
+            problems.append("authoriser_statement must confirm competence, time and information (C1+)")
+        elif cls != "C1" and not (isinstance(st.get("checked"), str) and st["checked"].strip()):
+            problems.append("authoriser_statement must say what was checked (C2+)")
+    if record.get("agent") is True and not (isinstance(record.get("mandate_ref"), str) and record["mandate_ref"].strip()):
+        problems.append("mandate_ref is required for an agent action")
+    return problems
 
 
 def load_key(path):
@@ -82,6 +112,9 @@ def append(ledger, key_path, record):
         raise LedgerError("Record must be a non-empty JSON object")
     if contains_placeholder(record):
         raise LedgerError("Record contains a placeholder; P4 forbids writing it")
+    problems = v1_problems(record)
+    if problems:
+        raise LedgerError("Record fails the v1.0 field rules: " + "; ".join(problems))
     key = load_key(key_path)
     ledger = Path(ledger)
     seq, prev = last_row(ledger)

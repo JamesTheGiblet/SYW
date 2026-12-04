@@ -266,3 +266,27 @@ Follows up v0.1.4's Bad entry (reports unsigned; rows 1–2 awaiting James Gilbe
 
 ### Ugly
 - Nothing new.
+
+## v1.1.6 (draft), 2026-12-04: the demo ledger enforces the v1.0 fields
+
+Follows up v1.0.0's limit that the demo tools don't record the v1.0 fields, which stays as written.
+
+### Good
+- Spec v1.1.3 (capsule `show-your-working-v6`). The only change is to section 15's description of the demo tools.
+- `syw-ledger-demo/0.2.0` refuses any record that breaks the spec v1.0 field rules from section 10:
+  - `consequence_class` and `personal_data` on every record
+  - `instruction_hashes` when an AI was used
+  - an `authoriser_statement` confirming competence, time and information at C1+, plus what was checked at C2+
+  - a `mandate_ref` for an agent action
+- `syw-verify-demo/0.2.0` checks the same rules independently, with separate code. Rows written by ledger 0.1.0 are checked for integrity only and listed in `pre_v1_rows`, so the existing ledgers still verify as written.
+- `saboteur-ledger/0.2.0` adds six faults: five records the writer must refuse, and a correctly signed row with missing fields that the verifier must catch. Result: 13 PASS · 1 FAIL. The FAIL is the known tail-truncation gap.
+- New inspection report [SYW-IR-0003](reports/SYW-IR-0003.md), awaiting James Gilbert's sign-off.
+
+### Bad
+- The first saboteur run caught a real fault: the verifier's field check was written but never called. It was fixed before the recorded run.
+- The checks cover presence and shape, not truth. Nothing checks that personal data is salted, or that a mandate is real.
+- All 7 live rows predate 0.2.0. Rows 1–2 would fail the new rules.
+
+### Ugly
+- A key holder could label a new row with the old writer version to skip the field checks.
+- Keystone and HAL still predate v1.0.
