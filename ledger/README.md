@@ -10,6 +10,7 @@ Append-only, hash-chained, Ed25519-signed use records. Written by [syw_ledger](.
 | 4 | syw-use-2026-12-04-0002 (inspection sign-off: SYW-IR-0001 and SYW-IR-0002) | approved |
 | 5 | syw-use-2026-12-04-0003 (James Gilbert confirms rows 1 and 2) | returned |
 | 6 | syw-use-2026-12-04-0004 (build session: spec v1.1.1) | approved |
+| 7 | syw-use-2026-12-04-0005 (build session: spec v1.1.2) | approved |
 
 **Verify it yourself (ideally on a fresh clone):**
 

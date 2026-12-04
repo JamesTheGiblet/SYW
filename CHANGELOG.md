@@ -255,3 +255,14 @@ Follows up v0.1.4's Bad entry (reports unsigned; rows 1–2 awaiting James Gilbe
 
 ### Ugly
 - Fault 11 isn't tested by any tool yet. The website's check for it is on its roadmap. Past inspection reports cover faults 1–10 only.
+
+## v1.1.5 (draft), 2026-12-04: session for v1.1.2 recorded
+
+### Good
+- Ledger row 7 records the build session for spec v1.1.2 (commit 137cb3e), approved by James Gilbert. The ledger verifies against its checkpoint.
+
+### Bad
+- This commit comes after row 7 and is covered by the next session record.
+
+### Ugly
+- Nothing new.
