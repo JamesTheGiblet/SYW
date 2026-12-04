@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Version** | 1.1.1 (draft) |
+| **Version** | 1.1.2 (draft) |
 | **Author** | James Gilbert (JamesTheGiblet), Giblets Forge |
-| **Capsule** | `giblets-forge/practice/show-your-working-v4` (`show-your-working.sc.json`) |
+| **Capsule** | `giblets-forge/practice/show-your-working-v5` (`show-your-working.sc.json`) |
 | **Licence** | CC BY 4.0 (method and docs) · MIT (tools) — see [LICENSE](LICENSE) |
 | **Next review** | 2027-03-04 |
 | **See also** | [Induction card](SYW-CARD.md) · [Templates](templates/) · [Worked example](examples/c1-cv-statement/README.md) · [Ledger](ledger/README.md) · [Tools](tools/README.md) · [Compliance matrix](COMPLIANCE_MATRIX.md) · [Project Assurance Framework](PROJECT_ASSURANCE.md) · [Changelog](CHANGELOG.md) |
@@ -255,6 +255,7 @@ Requirements:
 - **MUST** reject any claim with no traceable source in the store
 - **MUST** check output against existing canon or ledger state for contradiction (C2 and above)
 - **MUST** use deterministic rules for the gate, never another model
+- **MUST** make the gated path the **only** path to a consequence. Any other route that can publish, deploy, send or act (a second pipeline, a hosting platform's own builder, a manual upload, a default setting) must be removed or blocked, and its absence checked. A gate that can be bypassed doesn't contain anything.
 - **SHOULD** run high-consequence queries twice and diff the results (required at C3)
 
 Typical controls: rule validation, source checks, contradiction checks, scope restrictions, schema validation.
@@ -286,6 +287,7 @@ Fault catalogue:
 8. Record signed with the wrong key
 9. Missing or placeholder value where a hash is required
 10. Gate unreachable or misconfigured (must fail closed)
+11. A second path to the consequence that bypasses the gate (for example, another publishing pipeline)
 
 **Evidence:** test run record (faults injected, caught, missed, gate version, date).
 **Built with:** the-saboteur, canon-verify selftest.
@@ -377,7 +379,7 @@ Building a system with an AI assistant produces many changes in one working sess
 
 | Stage | For AI used to build |
 |---|---|
-| **Contain** | Automated tests and checks must pass before any change is merged. The AI works under written instructions (for example a `CLAUDE.md`) that act as its mandate. |
+| **Contain** | Automated tests and checks must pass before any change is merged. The AI works under written instructions (for example a `CLAUDE.md`) that act as its mandate. The gated pipeline is the only one that can publish or deploy. |
 | **Test** | The checks themselves are tested, by deliberately breaking things and confirming the checks catch it. |
 | **Record** | One use record per session or pull request: the model and version, a hash of the instructions in force, what the session was for, and the commits it produced. Version control history is the detailed trail. |
 | **Verify** | Anyone can re-run the checks on a fresh clone and compare commit hashes with the record. Signed commits strengthen this. Where the build is published or deployed, confirm that what's live matches what was checked. |

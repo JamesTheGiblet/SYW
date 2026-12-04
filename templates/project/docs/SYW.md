@@ -8,7 +8,7 @@ This project follows the Project Assurance Framework and applies the SYW code of
 
 | | |
 |---|---|
-| **SYW version** | <1.1.1> |
+| **SYW version** | <1.1.2> |
 | **Pinned to** | <github.com/JamesTheGiblet/SYW at commit `<hash>`> |
 | **Accountable person** | <name> |
 | **Last reviewed** | <YYYY-MM-DD> |
@@ -29,6 +29,7 @@ Code, documents, tests or configuration produced with AI assistance. One record 
 
 - **Checks that must pass before merge:** <command, e.g. `python tools/check.py`>
 - **What stops the AI merging or pushing its own work:** <review rule, hook, branch protection>
+- **Only gated path to publish or deploy:** <the one pipeline allowed, and how other routes are blocked>
 
 ### AI used in the running system
 

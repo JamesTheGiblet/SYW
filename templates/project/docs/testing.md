@@ -22,6 +22,7 @@
 | Control | What it stops | Tested by |
 |---|---|---|
 | <...> | <...> | <...> |
+| Only the gated path can publish or deploy | A second route putting unchecked work live | <check that no other pipeline, builder or setting can publish> |
 
 ## Fault testing
 

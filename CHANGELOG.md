@@ -243,3 +243,15 @@ Follows up v0.1.4's Bad entry (reports unsigned; rows 1–2 awaiting James Gilbe
 ### Ugly
 - Each session record's own commit lands after the record, so it's covered by the next one. That's a structural gap, not an oversight.
 - The decisions are recorded at James Gilbert's instruction in an AI session and signed with the demo key, not by him personally.
+
+## v1.1.4 (draft), 2026-12-04: only the gated path can publish
+
+### Good
+- Spec v1.1.2 (capsule `show-your-working-v5`). Stage 1 now requires the gated path to be the **only** path to a consequence: any other route that can publish, deploy, send or act must be removed or blocked, and its absence checked. Fault 11 added to the catalogue: a second path that bypasses the gate. The *AI used to build* table says the same for pipelines.
+- The project template's `testing.md` and `SYW.md` now ask how other publishing routes are blocked.
+
+### Bad
+- Found by the SYW website's second incident: GitHub's Jekyll starter workflow, added through the Pages settings, published the unchecked repo alongside the gated workflow. The live page was right only because the gated one finished last.
+
+### Ugly
+- Fault 11 isn't tested by any tool yet. The website's check for it is on its roadmap. Past inspection reports cover faults 1–10 only.
