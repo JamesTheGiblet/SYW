@@ -165,3 +165,17 @@ Follows up the v1.0.0 Ugly entry ("The compliance matrix hasn't been re-mapped f
 
 ### Ugly
 - Nothing new.
+
+## v1.0.3 (draft), 2026-12-04: Project Assurance Framework
+
+### Good
+- New [PROJECT_ASSURANCE.md](PROJECT_ASSURANCE.md): five questions every project should answer (what, why, how it got here, how it was checked, how anyone can check it), under the principle "Trust the evidence, not the author". SYW answers the fifth.
+- New [templates/project/](templates/project/README.md): README, CHANGELOG, reasoning, roadmap, testing and a short `docs/SYW.md` that pins a version and commit of this repo instead of copying the spec.
+- README and spec link to the framework.
+
+### Bad
+- No project has used the template yet, so it hasn't been tried in practice.
+- This repo doesn't follow the template's layout itself: its reasoning is in spec §2 and its testing is in `reports/` and `tools/`.
+
+### Ugly
+- The framework widens the scope beyond AI use. SYW itself stays limited to AI use. The framework is the general layer and is called a template, not a standard.

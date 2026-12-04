@@ -28,6 +28,10 @@ The controls depend on the consequence class, from C0 cosmetic work to C3 safety
 - Explore the [tools](tools/README.md): requirements, plus demo Keystone, Saboteur, HAL, ledger and verifier.
 - Run `python tools/check.py` to re-verify all the evidence and tests.
 
+## Using SYW in other projects
+
+SYW is one part of the [Project Assurance Framework](PROJECT_ASSURANCE.md): five questions every project should answer, so nobody has to trust the author. Start a new project from the [project template](templates/project/README.md). Its `docs/SYW.md` refers to a pinned version of this repo instead of copying the spec.
+
 ## Status and limits
 
 SYW is a **draft code of practice** (spec v1.0.0), not a formal standard or certification; conformance is self-declared. v1.0 adds classification criteria, an authoriser competence rule, agent mandates, a personal-data rule and a conformance section, but **none of these is implemented in the demo tools yet**, and the existing ledger rows and examples were recorded under v0.1.x without the new fields. The worked example uses are recorded and verified, but **returned**, not approved: the demo gate can't check paraphrased prose, and the demo HAL can't approve. The inspection reports hold real test results but are unsigned. The tools are experimental demos with demo keys, not production implementations, and separation is `none` throughout. See the [changelog](CHANGELOG.md) for current limitations and the [compliance matrix](COMPLIANCE_MATRIX.md) for a first-pass mapping, which makes no compliance claim.
