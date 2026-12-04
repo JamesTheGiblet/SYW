@@ -6,6 +6,7 @@ Append-only, hash-chained, Ed25519-signed use records. Written by [syw_ledger](.
 |---|---|---|
 | 1 | syw-use-2026-11-29-0001 | returned |
 | 2 | syw-use-2026-11-29-0002 (corrects 0001) | returned |
+| 3 | syw-use-2026-12-04-0001 (build session, AI used to build) | approved |
 
 **Verify it yourself (ideally on a fresh clone):**
 

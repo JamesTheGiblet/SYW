@@ -30,7 +30,7 @@ These demos predate spec v1.0.0. They don't yet record the v1.0 fields (`instruc
 | Saboteur (gate) | saboteur-keystone/0.3.0 | [keystone-report.json](the_saboteur/examples/keystone-report.json) |
 | Saboteur (ledger) | saboteur-ledger/0.1.0 | [ledger-report.json](the_saboteur/examples/ledger-report.json): 7 PASS · 1 FAIL |
 | HAL | syw-hal-demo/0.1.0 | return seals only |
-| Ledger / verifier | syw-ledger-demo/0.1.0 / syw-verify-demo/0.1.0 | 2 rows, valid |
+| Ledger / verifier | syw-ledger-demo/0.1.0 / syw-verify-demo/0.1.0 | 3 rows, valid |
 
 ## Keeping evidence and docs in sync
 

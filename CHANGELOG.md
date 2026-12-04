@@ -203,3 +203,14 @@ Follows up the v1.0.0 Ugly entry ("The compliance matrix hasn't been re-mapped f
 
 ### Ugly
 - A session record shows what a session was for and which commits it made, not every prompt. Nor can it prove the reviewer understood every line.
+
+## v1.1.1 (draft), 2026-12-04: first build-session record
+
+### Good
+- Ledger row 3 (`syw-use-2026-12-04-0001`) records today's build session under the new section 8 *AI used to build*: model, instruction hashes, the four commits (075af72, 795a9d8, fba98bd, b4b12ab), `check.py` as the gate, and the blocked push as evidence that the AI couldn't publish its own work. Approved by James Gilbert. `CHECKPOINT` moved to row 3. The ledger verifies.
+
+### Bad
+- The record was written by hand after the session, and `recorded_at` holds the session date, not an exact time.
+
+### Ugly
+- The row is signed with the demo ledger key, not a verified identity, and separation is `none`. Earlier AI-assisted sessions on this repo remain unrecorded.
