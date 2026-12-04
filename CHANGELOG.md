@@ -119,3 +119,20 @@ These entries record work omitted from the earlier changelog. They do not change
 
 ### Ugly
 - Nothing new.
+
+## v1.0.0 (draft), 2026-12-04: spec v1.0, a code of practice
+
+### Good
+- Spec v1.0.0 merges the v1.0 Draft PDF with the v0.1.3 detail and answers an external review. Section numbers 1–16 are unchanged, so earlier references still point at the right place. Capsule bumped to `show-your-working-v2` under the change rule in §16.
+- SYW is now called a **code of practice**, not a "working practice" or a "standard". Conformance is self-declared (new §17), and the wording rule now bans "certified".
+- From the PDF: the core principle "AI generates. Humans remain accountable." (§1), the assumptions A1–A5 (§2), the eight required-evidence questions (§10), and P4 renamed **Fail closed**. P2 and P3 also take the PDF's wording.
+- Review points addressed: §17 now points at the §7 minimum-controls table, so classes and compliance can't disagree; classification criteria for reversibility, scale and who is affected (§7); a competence, time and information rule for authorisers (§6); `instruction_hashes` in the use record (§10); a personal-data rule that keeps erasable content out of the chained record (§10, P9); a step-by-step verification procedure (Stage 4); and agent mandates (Stage 5).
+- Card, permit-to-work and use-record templates and the README brought into line with v1.0.
+
+### Bad
+- None of the new v1.0 requirements is implemented in the demo tools. Ledger rows 1–2 and both CV examples were recorded under v0.1.x and don't carry the new fields. They are past records and stay as they are (P9).
+- Agent mandates and the erasable personal-data store are listed as **Not built** (§15).
+
+### Ugly
+- The competence statement is self-declared, mandate sampling leaves unsampled actions unreviewed, and erasure removes the ability to show what the content was. All three are stated in §13.
+- The compliance matrix hasn't been re-mapped for the new sections.

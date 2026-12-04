@@ -1,16 +1,20 @@
 # SYW: Show Your Working · induction card
 
-**A safe system of work for using AI.**
+**A code of practice for the safe use of AI.**
 *AI can't be accountable. The people using it can, if they show their working.*
+
+> **AI generates. Humans remain accountable.**
 
 ### Five stages: no evidence, no next stage
 1. **Contain:** all output goes through a deterministic gate. No source, no claim.
 2. **Test:** attack the gate with the-saboteur. A missed fault is a defect.
 3. **Record:** hash, sign and chain every use, blocked ones included. Forward only.
 4. **Verify:** anyone can check the record with a separate verifier on a fresh clone.
-5. **Decide:** a named human seals it. No seal, no consequence.
+5. **Decide:** a named human seals it, and states they had the competence, time and information to check. No seal, no consequence. Agents run under a sealed mandate; never for C3.
 
 ### Four classes: unsure? go higher
+Score reversibility, scale and who is affected. The highest one sets the class.
+
 | | | Sign-off |
 |---|---|---|
 | **C0** | Cosmetic: wording, layout | Operator |
@@ -26,4 +30,4 @@
 | **D2** | Defect | Fix within 30 days; off C2/C3 |
 | **D3** | Immediate action | Stop the work now |
 
-**Never say** "traces AI reasoning" or "eliminates". **Say** "traceability of how AI was used" and "contains".
+**Never say** "traces AI reasoning", "eliminates" or "certified". **Say** "traceability of how AI was used", "contains" and "conforms to SYW".

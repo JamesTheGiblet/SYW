@@ -1,16 +1,16 @@
 # Show Your Working (SYW)
 
-**A safe system of work for using AI.**
+**A code of practice for the safe use of AI.**
 
 > AI can't be accountable. The people using it can, if they show their working.
 
 | | |
 |---|---|
-| **Version** | 0.1.3 (draft) |
+| **Version** | 1.0.0 (draft) |
 | **Author** | James Gilbert (JamesTheGiblet), Giblets Forge |
-| **Capsule** | `giblets-forge/practice/show-your-working-v1` (`show-your-working.sc.json`) |
+| **Capsule** | `giblets-forge/practice/show-your-working-v2` (`show-your-working.sc.json`) |
 | **Licence** | CC BY 4.0 (method and docs) · MIT (tools) — see [LICENSE](LICENSE) |
-| **Next review** | 2027-02-27 |
+| **Next review** | 2027-03-04 |
 
 ---
 
@@ -32,10 +32,19 @@
 14. [How SYW relates to existing frameworks](#14-how-syw-relates-to-existing-frameworks)
 15. [What SYW is built from](#15-what-syw-is-built-from)
 16. [Review and open questions](#16-review-and-open-questions)
+17. [Conformance](#17-conformance)
 
 ---
 
 ## 1. In plain English
+
+AI systems can produce useful output. They can also produce output that is wrong, misleading, made up or harmful, and they can do it without any obvious warning.
+
+The core principle of SYW is:
+
+> **AI generates. Humans remain accountable.**
+
+No AI system is treated as an accountable party. Responsibility stays with the person, team or organisation that chooses to act on what it produced.
 
 We can't hold AI accountable. What we can do is:
 
@@ -45,7 +54,7 @@ We can't hold AI accountable. What we can do is:
 - **let anyone verify** that record without having to trust us
 - **have a named human sign off**, and own the decision
 
-SYW is about traceability of **how AI was used**. It does not trace the AI's reasoning.
+SYW doesn't try to make AI accountable, explain its reasoning or guarantee it's correct. The aim isn't perfect AI. It's safe, traceable and accountable *use* of AI. SYW is about traceability of **how AI was used**. It does not trace the AI's reasoning.
 
 ---
 
@@ -55,7 +64,7 @@ SYW is about traceability of **how AI was used**. It does not trace the AI's rea
 
 **The problem I took on:** making the *use* of AI traceable, contained and signed off, so that when it fails, the failure is survivable and documented.
 
-**The model behind it:** fire door inspection and UK safe systems of work.
+**The model behind it:** fire door inspection and UK safe systems of work. An inspector can't make a fire door safe. They inspect it against a standard, record what they find and put their name to it. The accountability sits with the process and the people, not the door.
 
 | Fire door | AI under SYW |
 |---|---|
@@ -67,7 +76,7 @@ SYW is about traceability of **how AI was used**. It does not trace the AI's rea
 
 ### A safe system of work
 
-In UK health and safety terms, SYW is a **safe system of work**. On site, that's your **RAMS**:
+In UK health and safety terms, SYW describes a **safe system of work**. On site, that's your **RAMS**:
 
 | RAMS | SYW |
 |---|---|
@@ -76,11 +85,19 @@ In UK health and safety terms, SYW is a **safe system of work**. On site, that's
 | **Permit to work:** a named person signs it off | HAL sign-off |
 | **Records:** kept in case anything's questioned later | Signed ledger + canon-verify |
 
-So SYW in plain terms:
-
-> **A safe system of work for using AI.**
-
 Every tradesperson, facilities manager and H&S officer will recognise that straight away, and so will anyone working in AI assurance. It also comes from my own background: carpenter, caretaker, fire door inspector, and now applying the same discipline to AI.
+
+### Fundamental assumptions
+
+| ID | Assumption | What follows |
+|---|---|---|
+| A1 | **AI can fail** | Every AI output is untrusted until it has been checked. |
+| A2 | **Checking matters more than generating** | Producing output is easy. Establishing whether it can be relied on is the hard part. |
+| A3 | **Accountability belongs to people** | Only people can be accountable for consequences. |
+| A4 | **Records matter** | If a decision can't be reconstructed afterwards, accountability can't be shown. |
+| A5 | **Safe use needs evidence** | A claim of responsible use must be backed by records, tests and sign-off. |
+
+Because AI failure can't be ruled out, SYW concentrates on containment, inspection, verification, record keeping and accountability, not on trying to prove the AI is right.
 
 SYW wasn't designed from scratch. It names and organises things that already existed in the Forge Stack and Canon (see [section 15](#15-what-syw-is-built-from)).
 
@@ -88,9 +105,12 @@ SYW wasn't designed from scratch. It names and organises things that already exi
 
 ## 3. Scope
 
+SYW applies whenever AI contributes to an outcome with a consequence. **It governs use, not technology.**
+
 **In scope**
-- Any task where AI output is used to inform, produce or trigger something with a consequence
-- AI from any provider, hosted or local: Claude, DeepSeek, Gemini, Mimir, LLLM
+- Any task where AI output is used to inform, produce or trigger something with a consequence: reports, assessments, recommendations, code, specifications, decisions, professional documents
+- Automation and agent systems, where AI output triggers actions without a person reading each one (see [Stage 5](#stage-5-decide), *Agents and automation*)
+- AI from any provider, hosted or local: Claude, ChatGPT, Gemini, Copilot, DeepSeek, Mimir, LLLM, and whatever comes next
 - The full path: input → AI output → checks → human decision → record
 
 **Out of scope**
@@ -110,20 +130,22 @@ SYW wasn't designed from scratch. It names and organises things that already exi
 - Nothing AI-generated reaches a C1+ consequence without passing a deterministic gate. At C0 the control is the operator reading the output.
 - The containment has been deliberately attacked, and the results are recorded.
 - Records are signed and chained, and anyone can check them without trusting the author or the tooling.
-- A named human authorised every consequential action.
+- A named human authorised every consequential action, or the bounded mandate an agent acted under.
 
 ### SYW does not claim
 
-- That any AI output is true or correct.
-- That the AI's reasoning can be traced. Chain-of-thought is not treated as a faithful record.
+- That any AI output is true or correct, or that AI can be trusted.
+- That the AI's reasoning can be traced or inspected. Chain-of-thought is not treated as a faithful record.
 - That the gate catches every bad output. It catches what its rules describe.
+- That every failure can be prevented.
 - Real separation of duties when one person holds every role (see [Known limits](#13-known-limits)).
-- Compliance with, or certification against, any standard.
+- Compliance with, or certification against, any standard. SYW is a code of practice (see [section 14](#14-how-syw-relates-to-existing-frameworks)).
 
 ### Wording rule
 
 - Say **"traceability of how AI was used"**, never "traceability of AI reasoning".
 - Say **"reduces"** or **"contains"**, never "eliminates".
+- Say **"conforms to SYW"**, never "certified" or "compliant with the SYW standard".
 
 ---
 
@@ -132,14 +154,14 @@ SYW wasn't designed from scratch. It names and organises things that already exi
 | ID | Principle | Rule |
 |---|---|---|
 | P1 | **Assume failure** | Treat every AI output as untrusted until it has passed the gate (at C0, until the operator has read it). Plan for the model being wrong. |
-| P2 | **Contain, don't cure** | Don't build anything meant to make a model coherent. Build what stops incoherence reaching a consequence. |
-| P3 | **No model checks a model** | The gate is deterministic rules. An LLM is never the final check on another LLM's output. |
-| P4 | **Fail loud** | Any check that can't run, can't find its input, or hits a placeholder must stop and report. It never skips and carries on. |
+| P2 | **Contain before consequence** | AI output passes through controls before it affects people, systems or decisions. Don't build anything meant to make a model coherent; build what stops incoherence reaching a consequence. |
+| P3 | **No model checks a model** | The gate is deterministic rules, followed by human review. An AI system is never the final check on another AI system's output. |
+| P4 | **Fail closed** | Any check that can't run, can't find its input, or hits a placeholder stops the work and reports why. It never skips and carries on. Missing evidence is never treated as a pass. |
 | P5 | **Effort follows consequence** | Checking depth matches the consequence class. Cosmetic work gets a light touch; irreversible work gets everything. |
-| P6 | **A human signs** | A named person authorises every consequential action and is recorded doing so. The AI is never the accountable party. |
+| P6 | **A human signs** | A named person authorises every consequential action, or the bounded mandate it runs under, and is recorded doing so. The AI is never the accountable party. |
 | P7 | **Proof without trust** | Anyone can verify the record using a separate verifier that shares no code with the system that wrote it. |
 | P8 | **Honest limits** | Every known limit is written down and published with the work. An unstated limit is a defect. |
-| P9 | **Forward only** | Records are append-only. Corrections are new entries that reference what they correct. Published rows are never edited or removed. |
+| P9 | **Forward only** | Records are append-only. Corrections are new entries that reference what they correct. Published rows are never edited or removed. Personal data is kept out of the chained record so it can be erased without breaking this rule (see [section 10](#personal-data)). |
 
 ---
 
@@ -147,10 +169,20 @@ SYW wasn't designed from scratch. It names and organises things that already exi
 
 | Role | Duty | Built with |
 |---|---|---|
-| **Operator** | Uses the AI, supplies inputs, declares the purpose and proposes the consequence class. May not authorise their own C2 work if a second person is available, and may never authorise their own C3 work. | — |
-| **Responsible Person (Authoriser)** | Reviews gate results and evidence, then approves, rejects or returns the work. Accountable for the decision. | HAL: Fact Validator and Consequence Authoriser roles |
+| **Operator** | Uses the AI, supplies inputs and instructions, declares the purpose and proposes the consequence class. May not authorise their own C2 work if a second person is available, and may never authorise their own C3 work. | — |
+| **Responsible Person (Authoriser)** | Reviews gate results and evidence, then approves, rejects or returns the work. Accountable for the decision. Must meet the competence rule below. | HAL: Fact Validator and Consequence Authoriser roles |
 | **Inspector** | Runs the test regime against the containment and grades what it finds. | the-saboteur |
 | **Independent Verifier** | Anyone, including an outside party, who checks the record's integrity without trusting the operator. | canon-verify / jig-verify |
+
+### Competence to authorise
+
+A sign-off is only worth as much as the person giving it. An authoriser who can't actually check the work is a rubber stamp. For C1+ work the authoriser **MUST** be able to state, and the record **MUST** carry, that they had:
+
+- **Competence:** the knowledge to judge this kind of output (code, law, safety, finance, and so on)
+- **Time:** enough time to review the evidence, not just the summary
+- **Information:** access to the inputs, the output, the gate result and the known limits
+
+If any of the three is missing, the authoriser **MUST** return the work, not approve it. At C2+ the authoriser **SHOULD** record what they actually checked, not just that they approved.
 
 ---
 
@@ -167,12 +199,24 @@ SYW defines the classes and the minimum controls for each. **The mapping from cl
 | **C2** | Significant | AI output informs a decision affecting money, property, reputation, contracts or third parties. |
 | **C3** | Safety-critical or irreversible | AI output could contribute to harm to people, or to an action that can't be undone. |
 
+### Classification criteria
+
+Classify by what could happen, not by what kind of task it is. "A financial decision" can be an expense claim or a major investment. Score the use on each of the three criteria below. **The class is the highest class any one criterion reaches.**
+
+| Criterion | C0 | C1 | C2 | C3 |
+|---|---|---|---|---|
+| **Reversibility:** if it's wrong, can it be undone? | Trivially, no trace | Yes, with rework | Only with cost, delay or formal correction | No, or only after harm is done |
+| **Scale:** how much rides on it? | Nothing beyond presentation | Work others will build on | Money, contracts, reputation or property that matter to the organisation | Health, safety, liberty, or losses the organisation could not absorb |
+| **Who is affected:** whose interests are touched? | Only the operator | The team or immediate users | Customers, clients, the public or other third parties | People who could be physically harmed or seriously disadvantaged |
+
+Each organisation that adopts SYW **SHOULD** set its own thresholds for "matter" and "could not absorb" (for example, a money figure) and publish them with its records.
+
 ### Examples
 
 - **C0:** tidying a README; rewording a LinkedIn post you wrote yourself
 - **C1:** code merged into a repo; a spec or report shared with others; a CV statement
-- **C2:** a trading rule going live; a client-facing assessment; an inspection report
-- **C3:** life-safety recommendations; robot motion near people; irreversible deletion or transfer
+- **C2:** a trading rule going live; a client-facing assessment; an inspection report; a contract decision
+- **C3:** life-safety recommendations; medical recommendations; robot motion near people; irreversible deletion or transfer
 
 ### Minimum controls
 
@@ -182,7 +226,9 @@ SYW defines the classes and the minimum controls for each. **The mapping from cl
 | **Test** | Not required | Gate covered by the standing saboteur suite | Saboteur run against the specific rules used, within 30 days | Saboteur run immediately before use, against the exact gate version |
 | **Record** | Optional (record if published) | Full use record | Full use record + all sources hash-pinned | Full use record + sources pinned + both runs recorded |
 | **Verify** | Not required | Record must verify on a fresh clone | Independent verification run recorded | Independent verification by a second identity before action |
-| **Decide** | Operator | Authoriser sign-off recorded | Authoriser other than the operator where one exists; otherwise separation = `none`, stated in the report | Two-person rule. With only one operator, C3 work is **refused**, not self-authorised |
+| **Decide** | Operator | Authoriser sign-off recorded, with competence statement | Authoriser other than the operator where one exists; otherwise separation = `none`, stated in the report | Two-person rule. With only one operator, C3 work is **refused**, not self-authorised |
+
+This table is the single source of what each class requires. [Section 17](#17-conformance) refers back to it.
 
 ### Classification rule
 
@@ -193,7 +239,7 @@ SYW defines the classes and the minimum controls for each. **The mapping from cl
 
 ## 8. The method: Contain, Test, Record, Verify, Decide
 
-Each stage produces evidence. **If evidence is missing at any stage, the work stops.**
+Each stage produces evidence. **If evidence is missing at any stage, the work stops** (P4).
 
 ### Stage 1: Contain
 
@@ -208,6 +254,8 @@ Requirements:
 - **MUST** check output against existing canon or ledger state for contradiction (C2 and above)
 - **MUST** use deterministic rules for the gate, never another model
 - **SHOULD** run high-consequence queries twice and diff the results (required at C3)
+
+Typical controls: rule validation, source checks, contradiction checks, scope restrictions, schema validation.
 
 **Evidence:** gate result (each rule evaluated, pass/fail per rule, gate version).
 **Built with:** sc capsules (SCP), Keystone Gate, JIG / RuleEngine, DataCube lenses where claims are contested.
@@ -249,9 +297,11 @@ Fault catalogue:
 
 Requirements:
 - **MUST** write a use record (see [section 10](#10-the-use-record)) for every C1+ use
+- **MUST** record the model and version, and the instructions it was given (system prompt, tool and agent configuration), as well as the inputs, so the use can be reconstructed
 - **MUST** hash inputs and outputs rather than relying on file paths
 - **MUST** sign and chain each record
 - **MUST** record blocked outputs as well as passed ones
+- **MUST NOT** put personal data in the chained record itself (see [Personal data](#personal-data))
 - **MUST NOT** edit or delete published rows; corrections are new rows
 
 **Evidence:** signed, chained ledger entry.
@@ -260,7 +310,7 @@ Requirements:
 
 ### Stage 4: Verify
 
-**Purpose:** let anyone confirm the record hasn't changed and who signed it, without trusting the author.
+**Purpose:** let anyone confirm the record hasn't changed and who signed it, without trusting the author, the tool or the organisation.
 **Fire door:** a third party can re-inspect and compare against the log.
 **RAMS:** an audit of site records.
 
@@ -269,6 +319,13 @@ Requirements:
 - **MUST** let the checker name the key they trust
 - **MUST** verify on a genuinely fresh clone, not the working copy
 - **MUST** publish the verifier's limits alongside it
+
+How to verify, step by step:
+1. Get a fresh copy of the records and the artefacts they pin, from a source the operator can't silently change.
+2. Obtain the signer's public key by a separate route (not from the records themselves).
+3. Run the independent verifier with that key and the latest published checkpoint.
+4. Re-hash every pinned input and output and compare with the record.
+5. Record the result: records checked, key used, checkpoint, pass/fail, date and who ran it.
 
 **Evidence:** verification result (records checked, key used, pass/fail, date).
 **Built with:** canon-verify, jig-verify.
@@ -282,6 +339,7 @@ Requirements:
 
 Requirements:
 - **MUST** record who authorised it, when, and against which evidence
+- **MUST** record the authoriser's competence statement (see [section 6](#competence-to-authorise))
 - **MUST** record the separation field: `verified` if the authoriser is a distinct identity, `none` if not
 - **MUST** be able to reject or return work, with the reason recorded
 - **MUST NOT** allow the AI to authorise its own output
@@ -290,26 +348,63 @@ Requirements:
 **Built with:** HAL (`hal.py seal`).
 **On failure:** no seal, no consequence.
 
+#### Agents and automation
+
+An agent may take hundreds of actions. A person can't approve each one, and pretending to is a rubber stamp. For agents and automated pipelines, the human authorises a **mandate** in advance, and the controls run on every action within it.
+
+A mandate **MUST** state:
+- the purpose and the consequence class of the actions it allows
+- the actions, tools and systems allowed, and everything else is refused
+- hard limits: number of actions, money, data, time, and when it expires
+- the gate every action passes through before it takes effect
+- a stop mechanism, and who may use it
+
+Under a mandate:
+- **MUST** gate and record every action individually. The mandate replaces per-action sign-off, not per-action containment or records.
+- **MUST** stop the agent on any gate failure, limit breach or failed check (P4), and hand back to the authoriser
+- **MUST** have a human review a recorded sample of actions, at a rate that rises with the class, and grade what they find as in [section 11](#11-defect-grading)
+- **MUST NOT** cover C3 actions. Every C3 action needs its own two-person decision.
+
+The mandate itself is a C1+ use: it gets a use record and a seal like any other.
+
 ---
 
 ## 9. Permit to work
 
 Before any C1+ consequence goes ahead, every box must be ticked. This is the authoriser's checklist.
 
-- [ ] Purpose and consequence class declared by the operator
+- [ ] Purpose and consequence class declared by the operator, with the classification criteria considered
 - [ ] Inputs and sources hash-pinned
 - [ ] AI provider, model and version recorded
+- [ ] Instructions given to the AI recorded (system prompt, tool or agent configuration)
 - [ ] Gate passed, with gate version recorded
 - [ ] Contradiction check passed (C2+)
 - [ ] Saboteur coverage current for this gate (C1: standing suite · C2: within 30 days · C3: immediately before)
-- [ ] Use record written, signed and chained
+- [ ] Use record written, signed and chained, with no personal data in the chained record
 - [ ] Independent verification passed (C2+)
+- [ ] Authoriser competence, time and information stated
 - [ ] Separation field set honestly
+- [ ] Mandate in force and within its limits (agents and automation only)
 - [ ] Known limits relevant to this work stated
 
 ---
 
 ## 10. The use record
+
+### Required evidence
+
+For any consequential AI use, you must be able to answer these eight questions from the record. If you can't, the use doesn't conform to SYW.
+
+1. What was the AI used for?
+2. What information and instructions was it given?
+3. What did it produce?
+4. What controls were applied?
+5. Did they pass?
+6. Who approved its use?
+7. When was that approval given?
+8. Can the record be independently verified?
+
+### Fields
 
 These are the minimum fields for one AI use record.
 
@@ -320,8 +415,9 @@ These are the minimum fields for one AI use record.
 | `operator` | string | yes | did:key or named identity |
 | `purpose` | string | yes | What the AI was used for, in plain words |
 | `consequence_class` | string | yes | C0, C1, C2 or C3 |
-| `ai_provider` | string | yes | e.g. anthropic, deepseek, google, local |
+| `ai_provider` | string | yes | e.g. anthropic, openai, deepseek, google, local |
 | `ai_model` | string | yes | Model identifier and version as reported |
+| `instruction_hashes` | array | yes | sha256 of the system prompt, tool definitions and agent configuration in force |
 | `input_hashes` | array | yes | sha256 of the prompt and every input document |
 | `source_refs` | array | yes | scp_id or store reference for every source relied on |
 | `output_hash` | string | yes | sha256 of the raw AI output |
@@ -329,18 +425,32 @@ These are the minimum fields for one AI use record.
 | `gate_result` | object | yes | Pass/fail per rule, plus the overall result |
 | `repeat_run_hash` | string | C3 | Output hash of the second run |
 | `saboteur_run_ref` | string | C2+ | Reference to the covering test run |
+| `mandate_ref` | string | agents | `use_id` of the mandate this action ran under |
+| `personal_data` | boolean | yes | Whether any input or output holds personal data |
 | `decision` | string | yes | approved, rejected or returned |
 | `decision_reason` | string | if rejected/returned | Why |
 | `authoriser` | string | yes | Identity of the Responsible Person |
+| `authoriser_statement` | object | C1+ | Competence, time and information confirmed; at C2+, what was checked |
 | `separation` | string | yes | `verified` or `none` |
 | `hal_seal_ref` | string | yes | Reference to the HAL seal |
 | `corrects` | string | no | `use_id` of an earlier record this one corrects |
+
+### Personal data
+
+Prompts and outputs often contain personal data, and data protection law (such as UK GDPR) can require it to be erased. A chained record can't be edited (P9). SYW resolves this by keeping the two apart:
+
+- The chained record holds **hashes and references only**, never the personal data itself.
+- The content is kept in a separate store, where it can be erased.
+- Hashes of personal data **MUST** be keyed or salted, so they can't be reversed by guessing likely values. Destroying the key or salt makes the remaining hash meaningless.
+- An erasure is recorded as a **new entry** that references the use it affects, says what was erased and why, and is signed like any other entry.
+
+After erasure the record still shows that the use happened, what checked it and who approved it. It can no longer show what the content was. That's a stated limit (see [section 13](#13-known-limits)).
 
 ---
 
 ## 11. Defect grading
 
-Graded like a fire door survey. This applies to findings from testing and to incidents in live use.
+Graded like a fire door survey. This applies to findings from testing, from mandate sampling and to incidents in live use.
 
 | Grade | Name | Meaning | Action | Fix within |
 |---|---|---|---|---|
@@ -353,19 +463,20 @@ Graded like a fire door survey. This applies to findings from testing and to inc
 
 ## 12. The SYW Inspection Report
 
-This is a plain-English report a non-technical Responsible Person can act on, modelled on a fire door survey.
+This is a plain-English report a non-technical Responsible Person can act on, modelled on a fire door survey. Inspection doesn't aim to show perfection. It establishes whether the containment is still working.
 
 ### Sections
 
 1. **Summary:** what was inspected, overall result, number of findings by grade
-2. **Scope:** systems, gate versions, period covered
+2. **Scope:** systems, gate versions, mandates, period covered
 3. **Method:** tests run, fault catalogue used, verifier and key used
 4. **Findings:** one entry per finding, with grade, evidence and a plain-English explanation
 5. **Remedial actions:** what to fix, by when, and who owns it
 6. **Record integrity:** verification result for the period's records
-7. **Separation statement:** where one person held several roles, stated plainly
-8. **Limits:** what this inspection doesn't cover or prove
-9. **Sign-off:** inspector, date, next inspection due
+7. **Approval process:** whether authorisers' competence statements were present and credible, and what mandate sampling found
+8. **Separation statement:** where one person held several roles, stated plainly
+9. **Limits:** what this inspection doesn't cover or prove
+10. **Sign-off:** inspector, date, next inspection due
 
 ### Inspection cadence
 
@@ -388,12 +499,15 @@ These are part of SYW, not footnotes to it.
 - **Checkpoint gap:** records added after the last saved checkpoint aren't protected by it.
 - **Vendor changes:** providers can update models without notice. Recording the model version reduces this risk but doesn't remove it.
 - **Human factor:** a Responsible Person can still approve something wrong. SYW makes that visible afterwards; it doesn't prevent it.
+- **Competence is self-stated:** the authoriser's competence statement is a declaration, not a qualification check. Inspection can question it; SYW can't prove it.
+- **Mandate sampling:** under a mandate, actions that aren't sampled are gated and recorded but not reviewed by a person. Faults the gate can't see may go unnoticed until sampled.
+- **Erasure:** once personal data is erased, the record can no longer show what the content was, only that it existed and was checked.
 
 ---
 
 ## 14. How SYW relates to existing frameworks
 
-> **SYW is a working practice, not a standard.** It's designed to sit alongside recognised frameworks and supply evidence towards them. **No compliance or certification is claimed.**
+> **SYW is a code of practice, not a formal standard.** It's designed to sit alongside recognised frameworks and supply evidence towards them. An organisation may declare that its use of AI conforms to SYW (see [section 17](#17-conformance)). That's a self-declaration: **no compliance or certification is claimed or implied.**
 
 | Framework | Relationship |
 |---|---|
@@ -401,6 +515,7 @@ These are part of SYW, not footnotes to it.
 | **ISO/IEC 42001** (AI management systems) | SYW records and inspection reports could serve as operational evidence within an AI management system. A first-pass mapping is in [COMPLIANCE_MATRIX.md](COMPLIANCE_MATRIX.md). |
 | **NIST AI Risk Management Framework** | Roles and principles support *Govern*; consequence classes support *Map*; the test regime supports *Measure*; defect grading and remedial actions support *Manage*. |
 | **EU AI Act** | Record-keeping and human oversight practices may support deployer obligations. Not assessed. |
+| **UK GDPR / data protection** | The personal data rule in section 10 is meant to let forward-only records coexist with erasure rights. Not legally assessed. |
 
 **To do:** check [COMPLIANCE_MATRIX.md](COMPLIANCE_MATRIX.md) against the licensed ISO/IEC 42001 text.
 
@@ -420,8 +535,10 @@ These are part of SYW, not footnotes to it.
 | HAL | Decide | Implemented |
 | Consequence grading tool | All | **Not built** |
 | SYW Inspection Report generator | Report | **Not built** |
+| Agent mandates | Decide | **Not built** |
+| Erasable personal-data store | Record | **Not built** |
 
-This repository's [tools/](tools/README.md) folder also holds small experimental **demo** implementations (Keystone quotation gate, Saboteur, HAL demo seals, and stand-ins for the ChronoSCRIBE ledger and canon-verify). They are dogfooding slices, not the components listed above.
+This repository's [tools/](tools/README.md) folder also holds small experimental **demo** implementations (Keystone quotation gate, Saboteur, HAL demo seals, and stand-ins for the ChronoSCRIBE ledger and canon-verify). They are dogfooding slices, not the components listed above. They predate v1.0 and don't yet record the new v1.0 fields (`instruction_hashes`, `personal_data`, `authoriser_statement`, `mandate_ref`).
 
 ---
 
@@ -429,13 +546,31 @@ This repository's [tools/](tools/README.md) folder also holds small experimental
 
 **Change rule:** content revisions bump the capsule's scp_id suffix (`-v2`, `-v3`). Changes are forward-only and logged in `CHANGELOG.md` under Good / Bad / Ugly.
 
-**Next review:** 2027-02-27
+**Next review:** 2027-03-04
 
 **Open questions**
 - Should SYW live under `giblets-forge/practice/*` or `forge-stack/*`?
 - What exact gate rules are required for the contradiction check at C2?
 - What format should the inspection report use: HTML, PDF or both?
 - Should C3 be refused outright for single-operator deployments? (Current draft: yes.)
+- What sampling rates should mandates use at C1 and C2?
+- Should an authoriser's competence ever be checked by someone else, not just stated?
+- Should SYW ever be put forward to become a formal standard, and through which body?
+
+---
+
+## 17. Conformance
+
+A use of AI **conforms to SYW** when all of the following hold:
+
+1. The purpose of the AI use is declared.
+2. A consequence class is assigned using the criteria in [section 7](#7-consequence-classes).
+3. Every minimum control in the [section 7 table](#minimum-controls) for that class is met: Contain, Test, Record, Verify and Decide. Where the table says "not required", nothing is required.
+4. The eight required-evidence questions in [section 10](#required-evidence) can be answered from the record.
+5. A named human authorised the outcome, or the mandate it ran under, with a competence statement at C1+.
+6. The known limits relevant to the work are stated.
+
+If any required control fails or is missing, the use does not conform (P4). Conformance is declared by the organisation itself. It is not certification.
 
 ---
 

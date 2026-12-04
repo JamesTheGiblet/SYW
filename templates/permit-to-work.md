@@ -17,6 +17,8 @@ Fill this in before any C1+ consequence goes ahead. **Any box left unticked mean
 | 1 | Purpose and consequence class declared by operator | C1+ | ☐ | |
 | 2 | Inputs and sources hash-pinned | C1+ | ☐ | |
 | 3 | AI provider, model and version recorded | C1+ | ☐ | |
+| 3a | Instructions given to the AI recorded (system prompt, tool or agent configuration) | C1+ | ☐ | |
+| 3b | No personal data in the chained record | C1+ | ☐ | |
 | 4 | Gate passed; gate version recorded | C1+ | ☐ | gate scp_id: |
 | 5 | Contradiction check passed | C2+ | ☐ | |
 | 6 | Same query run twice and diffed; no divergence | C3 | ☐ | repeat hash: |
@@ -25,6 +27,8 @@ Fill this in before any C1+ consequence goes ahead. **Any box left unticked mean
 | 9 | Verified on a fresh clone | C1+ | ☐ | |
 | 10 | Independent verification recorded (C3: by a second identity) | C2+ | ☐ | verifier / key: |
 | 11 | Separation field set honestly | C1+ | ☐ | ☐ verified  ☐ none |
+| 11a | Authoriser had the competence, time and information to check (C2+: what was checked) | C1+ | ☐ | |
+| 11b | Mandate in force and within its limits (agents and automation only) | C1+ | ☐ | mandate ref: |
 | 12 | Two-person rule met. **One operator means C3 is refused.** | C3 | ☐ | second person: |
 | 13 | Known limits relevant to this work stated | C1+ | ☐ | |
 

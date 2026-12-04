@@ -1,8 +1,10 @@
 # Show Your Working (SYW)
 
-**A safe system of work for using AI.**
+**A code of practice for the safe use of AI.**
 
-SYW is a practice for containing AI output, testing the controls around it, recording how AI was used and putting a named human in charge of consequential decisions. It is modelled on a safe system of work and a permit to work.
+> AI generates. Humans remain accountable.
+
+SYW is a code of practice for containing AI output, testing the controls around it, recording how AI was used and putting a named human in charge of consequential decisions. It is modelled on a safe system of work and a permit to work.
 
 ## The method
 
@@ -27,7 +29,7 @@ The controls depend on the consequence class, from C0 cosmetic work to C3 safety
 
 ## Status and limits
 
-SYW is a **draft working practice**, not a standard or certification. The worked example uses are recorded and verified, but **returned**, not approved: the demo gate can't check paraphrased prose, and the demo HAL can't approve. The inspection reports hold real test results but are unsigned. The tools are experimental demos with demo keys, not production implementations, and separation is `none` throughout. See the [changelog](CHANGELOG.md) for current limitations and the [compliance matrix](COMPLIANCE_MATRIX.md) for a first-pass mapping, which makes no compliance claim.
+SYW is a **draft code of practice** (spec v1.0.0), not a formal standard or certification; conformance is self-declared. v1.0 adds classification criteria, an authoriser competence rule, agent mandates, a personal-data rule and a conformance section, but **none of these is implemented in the demo tools yet**, and the existing ledger rows and examples were recorded under v0.1.x without the new fields. The worked example uses are recorded and verified, but **returned**, not approved: the demo gate can't check paraphrased prose, and the demo HAL can't approve. The inspection reports hold real test results but are unsigned. The tools are experimental demos with demo keys, not production implementations, and separation is `none` throughout. See the [changelog](CHANGELOG.md) for current limitations and the [compliance matrix](COMPLIANCE_MATRIX.md) for a first-pass mapping, which makes no compliance claim.
 
 SYW records how AI was used; it does not trace AI reasoning or prove the output is correct. A gate only checks what its rules cover. Where one person holds multiple roles, separation must be stated honestly.
 
