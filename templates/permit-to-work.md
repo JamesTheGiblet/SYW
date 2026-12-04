@@ -1,6 +1,6 @@
 # SYW Permit to Work
 
-Fill this in before any C1+ consequence goes ahead. **Any box left unticked means no seal and no consequence.** Leave the C2+/C3 rows blank for lower classes.
+Fill this in before any C1+ consequence goes ahead. It follows [section 9 of the spec](../SHOW_YOUR_WORKING.md#9-permit-to-work). **Any box left unticked means no seal and no consequence.** Leave the C2+/C3 rows blank for lower classes.
 
 | | |
 |---|---|

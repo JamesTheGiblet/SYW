@@ -1,6 +1,6 @@
 # SYW Use Record (paper form)
 
-For the machine-readable version, see [use-record.json](use-record.json). Field rules are in section 10 of the spec. An empty required field fails (P4).
+For the machine-readable version, see [use-record.json](use-record.json). Field rules are in [section 10 of the spec](../SHOW_YOUR_WORKING.md#10-the-use-record). An empty required field fails (P4).
 
 | Field | Req. | Value |
 |---|---|---|

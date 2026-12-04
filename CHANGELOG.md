@@ -136,3 +136,32 @@ These entries record work omitted from the earlier changelog. They do not change
 ### Ugly
 - The competence statement is self-declared, mandate sampling leaves unsampled actions unreviewed, and erasure removes the ability to show what the content was. All three are stated in §13.
 - The compliance matrix hasn't been re-mapped for the new sections.
+
+## v1.0.1 (draft), 2026-12-04: compliance matrix re-mapped
+
+Follows up the v1.0.0 Ugly entry ("The compliance matrix hasn't been re-mapped for the new sections"), which stays as written.
+
+### Good
+- [COMPLIANCE_MATRIX.md](COMPLIANCE_MATRIX.md) re-mapped to spec v1.0.0: classification criteria, competence rule, instruction hashes, personal-data rule, verification procedure, agent mandates and §17 conformance now appear against the clauses they support.
+- Two former gaps are now Partial: 42001 6.1.4 and NIST MAP 5, both via the "who is affected" criterion.
+
+### Bad
+- Those two are only partial: the criterion assesses single uses, not a system or society.
+
+### Ugly
+- Still mapped from public clause titles, not the licensed ISO text. Two new gaps listed: competence assurance and legal review of the personal-data rule.
+
+## v1.0.2 (draft), 2026-12-04: documentation cross-links
+
+### Good
+- The spec now links out to the card, templates, worked example, ledger, tools, inspection reports, compliance matrix and changelog. The card and both templates link back to the spec sections they follow.
+- The README links the paper and JSON use-record templates, the compliance matrix and the changelog directly.
+- The tools README says the demos predate spec v1.0.0 and don't record the new fields.
+- `CLAUDE.md` now calls SYW a code of practice.
+- Every link and section anchor in the live docs was checked and resolves.
+
+### Bad
+- Frozen evidence copies (`source-*.md`) still hold links that only worked at their old location. They're hash-pinned and stay as they are.
+
+### Ugly
+- Nothing new.

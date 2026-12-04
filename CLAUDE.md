@@ -1,6 +1,6 @@
 # Working in the SYW repo
 
-SYW is a safe system of work for using AI. This repo has to follow its own rules.
+SYW is a code of practice for the safe use of AI. This repo has to follow its own rules.
 
 ## Keep the documentation up to date: every change, same commit
 

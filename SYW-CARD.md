@@ -30,4 +30,6 @@ Score reversibility, scale and who is affected. The highest one sets the class.
 | **D2** | Defect | Fix within 30 days; off C2/C3 |
 | **D3** | Immediate action | Stop the work now |
 
+Full detail: [Show Your Working](SHOW_YOUR_WORKING.md) · forms: [permit to work](templates/permit-to-work.md), [use record](templates/use-record.md).
+
 **Never say** "traces AI reasoning", "eliminates" or "certified". **Say** "traceability of how AI was used", "contains" and "conforms to SYW".

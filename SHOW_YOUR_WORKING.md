@@ -11,6 +11,7 @@
 | **Capsule** | `giblets-forge/practice/show-your-working-v2` (`show-your-working.sc.json`) |
 | **Licence** | CC BY 4.0 (method and docs) · MIT (tools) — see [LICENSE](LICENSE) |
 | **Next review** | 2027-03-04 |
+| **See also** | [Induction card](SYW-CARD.md) · [Templates](templates/) · [Worked example](examples/c1-cv-statement/README.md) · [Ledger](ledger/README.md) · [Tools](tools/README.md) · [Compliance matrix](COMPLIANCE_MATRIX.md) · [Changelog](CHANGELOG.md) |
 
 ---
 
@@ -371,7 +372,7 @@ The mandate itself is a C1+ use: it gets a use record and a seal like any other.
 
 ## 9. Permit to work
 
-Before any C1+ consequence goes ahead, every box must be ticked. This is the authoriser's checklist.
+Before any C1+ consequence goes ahead, every box must be ticked. This is the authoriser's checklist. A fillable version is in [templates/permit-to-work.md](templates/permit-to-work.md).
 
 - [ ] Purpose and consequence class declared by the operator, with the classification criteria considered
 - [ ] Inputs and sources hash-pinned
@@ -406,7 +407,7 @@ For any consequential AI use, you must be able to answer these eight questions f
 
 ### Fields
 
-These are the minimum fields for one AI use record.
+These are the minimum fields for one AI use record. Blank forms: [use-record.md](templates/use-record.md) (paper) and [use-record.json](templates/use-record.json) (machine-readable).
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -463,7 +464,7 @@ Graded like a fire door survey. This applies to findings from testing, from mand
 
 ## 12. The SYW Inspection Report
 
-This is a plain-English report a non-technical Responsible Person can act on, modelled on a fire door survey. Inspection doesn't aim to show perfection. It establishes whether the containment is still working.
+This is a plain-English report a non-technical Responsible Person can act on, modelled on a fire door survey. Reports so far: [SYW-IR-0001](reports/SYW-IR-0001.md), [SYW-IR-0002](reports/SYW-IR-0002.md). Inspection doesn't aim to show perfection. It establishes whether the containment is still working.
 
 ### Sections
 

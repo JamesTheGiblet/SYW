@@ -20,7 +20,8 @@ The controls depend on the consequence class, from C0 cosmetic work to C3 safety
 
 - Read the [induction card](SYW-CARD.md) for a one-page overview.
 - Read [Show Your Working](SHOW_YOUR_WORKING.md) for the full method, roles, classes, controls and limits.
-- Use the [permit-to-work template](templates/permit-to-work.md) and [use-record templates](templates/) to document a use.
+- Use the [permit-to-work template](templates/permit-to-work.md) and the use-record templates ([paper](templates/use-record.md), [JSON](templates/use-record.json)) to document a use.
+- See the [compliance matrix](COMPLIANCE_MATRIX.md) for how SYW maps to ISO/IEC 42001 and the NIST AI RMF, and the [changelog](CHANGELOG.md) for what changed and what's still open.
 - See the [C1 worked example](examples/c1-cv-statement/README.md) and its [correction](examples/c1-cv-statement/v2/README.md). Both were taken through all five stages and **returned**.
 - Read the inspection reports: [SYW-IR-0001](reports/SYW-IR-0001.md) (Keystone 0.2.0) and [SYW-IR-0002](reports/SYW-IR-0002.md) (Keystone 0.3.0 and the ledger). Both await sign-off.
 - See the [ledger](ledger/README.md) of signed, chained use records, and how to verify it.
